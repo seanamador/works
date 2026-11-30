@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Amador — Works</title>
+<meta name="description" content="Sean Amador — cinematographer and photographer producing visuals for brands, artists and campaigns across music videos, commercials, lifestyle and fashion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --muted: #6b6b6b;
+    --line: #e4e4e4;
+    --tile: #f2f2f2;
+    --pad: clamp(16px, 3vw, 44px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0b0b0b; --fg:#f4f4f4; --muted:#8d8d8d; --line:#232323; --tile:#161616; }
+  }
+  :root[data-theme="dark"] { --bg:#0b0b0b; --fg:#f4f4f4; --muted:#8d8d8d; --line:#232323; --tile:#161616; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px; line-height: 1.35; font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 var(--pad); max-width: 1600px; margin: 0 auto; }
+  .label { font-size: 10px; letter-spacing: .02em; text-transform: uppercase; font-weight: 600; }
+  .label::before { content: "[ "; } .label::after { content: " ]"; }
+  .muted { color: var(--muted); }
+
+  /* top bar */
+  .top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding-top: 14px; padding-bottom: 14px; text-transform: uppercase; font-size: 10px; font-weight: 600; }
+  .top > :nth-child(2) { justify-self: start; }
+  .top > :last-child { justify-self: end; text-align: right; }
+  .top a:hover { text-decoration: underline; }
+
+  /* split rows (left label / right content) like the reference */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .split > :last-child { min-width: 0; }
+
+  .hero { padding-top: clamp(80px, 16vh, 200px); padding-bottom: clamp(70px, 14vh, 170px); }
+  .mega {
+    font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; line-height: .86;
+    font-size: clamp(44px, 8.4vw, 132px);
+  }
+  .about p { font-size: 13px; font-weight: 600; max-width: 34ch; line-height: 1.25; }
+
+  /* nav / filters */
+  .nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+  .nav button {
+    all: unset; cursor: pointer; font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--muted);
+  }
+  .nav button[aria-pressed="true"], .nav button:hover { color: var(--fg); }
+  .nav button sup { font-size: 8px; margin-left: 2px; }
+  .nav .count { margin-left: auto; font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  /* sections */
+  section.group { padding-top: 64px; }
+  section.group h2 { margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .grid.ig { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card { display: block; min-width: 0; }
+  .thumb { position: relative; overflow: hidden; background: var(--tile); aspect-ratio: 16 / 9.4; }
+  .grid.ig .thumb { aspect-ratio: 4 / 5; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: grayscale(1) contrast(1.05); transition: filter .5s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .thumb img, .card:focus-visible .thumb img { filter: none; transform: scale(1.03); }
+  /* Instagram embed: cropped to just the media, not interactive (the card is the link) */
+  .thumb iframe { position: absolute; left: 0; top: -56px; width: 100%; height: calc(100% + 260px); border: 0;
+    pointer-events: none; filter: grayscale(1); transition: filter .5s ease; background: var(--tile); }
+  .card:hover .thumb iframe, .card:focus-visible .thumb iframe { filter: none; }
+  .thumb .go {
+    position: absolute; right: 8px; bottom: 8px; background: var(--bg); color: var(--fg);
+    font-size: 9px; font-weight: 600; text-transform: uppercase; padding: 4px 6px; opacity: 0; transform: translateY(4px);
+    transition: opacity .25s, transform .25s;
+  }
+  .card:hover .go, .card:focus-visible .go { opacity: 1; transform: none; }
+  .card:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .meta { padding-top: 8px; display: grid; grid-template-columns: 26px 1fr; gap: 0 6px; }
+  .meta .n { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .meta .t { font-size: 11px; font-weight: 600; text-transform: uppercase; overflow-wrap: anywhere; }
+  .meta .r { grid-column: 2; font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .meta .x { grid-column: 2; font-size: 10px; margin-top: 3px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 2px; position: relative; z-index: 2; }
+
+  /* reach out */
+  .reach { padding-top: clamp(110px, 18vh, 220px); padding-bottom: clamp(90px, 14vh, 180px); }
+  .reach .mega a { display: inline-block; transition: opacity .2s; }
+  .reach .mega a:hover { opacity: .45; }
+  footer { display: flex; justify-content: space-between; padding-bottom: 16px; font-size: 10px; text-transform: uppercase; font-weight: 600; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.ig { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .top { grid-template-columns: 1fr 1fr; }
+    .top > :nth-child(2) { display: none; }
+    .split { grid-template-columns: 1fr; gap: 14px; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .grid.ig { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 8px; }
+    .nav .count { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div>Sean Amador</div>
+  <div>Reach out<br><a href="https://www.instagram.com/seanamador" target="_blank" rel="noopener">@seanamador</a></div>
+  <div>Works [ <span id="year"></span> ]</div>
+</header>
+
+<div class="wrap">
+  <div class="split hero">
+    <div></div>
+    <h1 class="mega">Sean<br>Amador<br>Cinema&shy;tographer</h1>
+  </div>
+  <div class="split about">
+    <div class="label">About</div>
+    <p>A cinematographer and photographer producing high-quality visuals for brands, artists, and campaigns across music videos, commercials, lifestyle, and fashion.</p>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Filter works">
+  <div class="wrap" id="filters"></div>
+</nav>
+
+<main class="wrap" id="works"></main>
+
+<div class="wrap">
+  <div class="split reach">
+    <div class="label">Reach out</div>
+    <div class="mega">
+      <a href="https://www.instagram.com/seanamador" target="_blank" rel="noopener">Instagram</a><br>
+      <a href="#mv">Music<br>Videos</a>
+    </div>
+  </div>
+  <footer><span>Sean Amador '<span id="yy"></span></span><span>All rights reserved</span></footer>
+</div>
+
+<script>
+/* Every link from the SEANAMADOR-PORTFOLIO Canva deck (pages 1–10). */
+const YT = (id, title, roles) => ({ kind: "yt", id, title, roles, href: `https://www.youtube.com/watch?v=${id}` });
+const IG = (path, title, roles, extra) => ({ kind: "ig", path, title, roles, extra, href: `https://www.instagram.com/${path}/` });
+
+const GROUPS = [
+  { key: "mv", name: "Music Videos", layout: "yt", items: [
+    YT("qVK4D-UAytI", "Denise Julia — Twin Flames (feat. Thủy)", "Director, DOP, Editor"),
+    YT("Vp-nlN-X2fY", "Tiana Kocher — Location", "Director, DOP, Editor"),
+    YT("qqYuRK6HBn4", "My Mind — Sarah Geronimo & Billy Crawford", "DOP, Camera Operator"),
+    YT("O40PvK_eX9g", "Gupit — The Juans & Alamat", "Director, DOP, Editor"),
+    YT("BbiL6T3_27k", "Maitim Na Mahika — JRoa feat. YuriDope & Blaster", "Director, DOP, Editor"),
+    YT("U4pwr4ai860", "Langga — Wilbert Ross", "Director, DOP, Editor"),
+    YT("zwSO2U-XNMY", "Al James — Atin-Atin Lang feat. Flow G", "DOP, Cam Op, Light Director"),
+    YT("SWu2N6PJGu4", "Sugar Rush — ALLMO$T", "Director, DOP, Editor"),
+    YT("KhBRYC6SRsI", "Dione — Bling Bling", "Co-Director, DOP, Light Director, Colorist"),
+    YT("xjc55SlIYpA", "Crashing — O $ide Mafia x Tu$ Brothers", "DOP, Camera Operator"),
+    YT("W3AlV2e2s6A", "Low — ALLMO$T", "Director, DOP, Editor"),
+    YT("5zW4P_WpJ-U", "Lunod — HORI7ON", "Director, DOP, Editor"),
+    YT("eAs_CiYBlK4", "Gusto With Ya — DENȲ", "Co-Director, DOP, Cam Op"),
+    YT("VDWwvyPmZOs", "Better Than He Does — Denise Julia", "Director, DOP, Editor"),
+    YT("Nx4tD2oxnBc", "Shout Out — 1st.One", "Co-Director, DOP, Light Director, Colorist"),
+    YT("P4Kxxl_JoZA", "18 (Dyésiotso) — Alex Bruce", "Director, DOP, Editor"),
+    YT("_qZWzEWpf3k", "Alam Ko Na — DENȲ", "DOP, Camera Operator"),
+    YT("vun27wb1dDU", "Butterflies — Denise Julia", "Co-Director, DOP, Light Director"),
+    YT("dq4DuEBkdU0", "Don't Love The Same — DENȲ x FILA", "DOP, Cam Op, Light Director"),
+    YT("TMMSrXBOuao", "Feel So Good — Jetter", "DOP, Light Director"),
+    YT("63gbfDA-VSU", "Halina Sa Arena — Gloc 9", "DOP, Camera Operator, Light Director"),
+    YT("i8UWwdXBVDo", "Usapan — Cean Jr., Because", "Director, DOP, Editor"),
+    YT("dKxaWrLmASw", "Ikot — Jom, Crakky", "Director, DOP, Editor"),
+    YT("zkFSZwpbpko", "You Are The One (Ttak Maja Nuh) — 1st.One", "Co-Director, DOP, Light Director, Co-Editor"),
+  ]},
+  { key: "film", name: "Commercial Films", layout: "yt", items: [
+    YT("ueVaeg78kyU", "B&B Italia Outdoor x Liz Uy", "Directing, DOP, Cam Op, Editor"),
+    YT("aQhILkw-oxQ", "B&B Italia x Martine Ho", "Directing, DOP, Cam Op, Editor"),
+    YT("iyZAe9axr0c", "B&B Italia — Celebrates Filipino Heritage", "Directing, DOP, Cam Op, Editor"),
+  ]},
+  { key: "fashion", name: "Fashion / Lifestyle / Commercial", layout: "ig", items: [
+    IG("reel/C474EWSh7-Z", "Sealy PH x Ballet Philippines", "Directing, DOP, Cam Op, Editor"),
+    IG("reel/DQMBnDJjYos", "Sealy PH x Jackielou Blanco", "Directing, DOP, Cam Op, Editor"),
+    IG("reel/C9fatamIgUn", "Lanuuk Summer Campaign", "Directing, DOP, Cam Op, Editor"),
+    IG("reel/DRKkli7iJfs", "Lanuuk Summer Campaign", "Directing, DOP, Cam Op, Editor"),
+    IG("reel/CxPOrllJUoQ", "Arcadia Beauty Campaign", "Directing, DOP, Cam Op, Editor"),
+    IG("reel/DON9XnOkpSI", "Fashion Campaign — 01", "Fashion / Commercial"),
+    IG("reel/DPWDj3LCB04", "Fashion Campaign — 02", "Fashion / Commercial"),
+    IG("reel/DP6GvAbCB6-", "Fashion Campaign — 03", "Fashion / Commercial"),
+    IG("reel/DPqp9DrCPBA", "Fashion Campaign — 04", "Fashion / Commercial"),
+    IG("reel/DRj5DJbEu_y", "Fashion Campaign — 05", "Fashion / Commercial"),
+    IG("reel/DQjTgM-CO0_", "Makette Campaign (UAE)", "Editor"),
+    IG("reel/DST2VJKj_LF", "Alphons Campaign — 01", "Co-Director, DOP, Cam Op, Editor"),
+    IG("reel/DOa1S4Jj4Al", "Alphons Campaign — 02", "Co-Director, DOP, Cam Op, Editor"),
+    IG("p/CcN1rp1ltNj", "Puey Quiñones Couture Collection", "Director, DOP, Cam Op, Editor",
+       { label: "About Puey Quiñones", href: "https://en.wikipedia.org/wiki/Puey_Qui%C3%B1ones" }),
+    IG("p/CZeCsFKlIZp", "Rei Germar x LV", "Director, DOP, Cam Op, Editor"),
+    IG("p/CZVgMB3Faru", "Kylie Verzosa x Huawei — 01", "Director, DOP, Cam Op, Editor"),
+    IG("p/CY88n1OlqJj", "Kylie Verzosa x Huawei — 02", "Director, DOP, Cam Op, Editor"),
+    IG("p/CXIeVtqlNqZ", "Maison Métisse Campaign", "Director, DOP, Cam Op, Editor"),
+    IG("p/CO7JKnllKz9", "Get Ready With Me Cosmetics", "Director, DOP, Cam Op, Editor"),
+    IG("p/CLeJOfoFgKq", "Patisserie Le Choux-Colat by Chef Ely", "Director, DOP, Cam Op, Editor"),
+  ]},
+  { key: "social", name: "Selected Social", layout: "ig", items: [
+    "p/CLPA3aKLvMJ","p/CKtTqDEl1cP","p/CX2IUmsFQsz","p/CcP9b1jFQ-W","p/DBuSLMjNrmC",
+    "p/DTKJ9UhEY04","p/DHCsVObz0Uf","p/DAS50EGR9_e","p/CdIp0QZFXPq",
+  ].map((p, i) => IG(p, `Selected Work — ${String(i + 1).padStart(2, "0")}`, "Instagram post")) },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+function cardHTML(item, n) {
+  const media = item.kind === "yt"
+    ? `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg">`
+    : `<iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" scrolling="no"
+         src="https://www.instagram.com/${item.path}/embed/"></iframe>`;
+  const where = item.kind === "yt" ? "YouTube" : "Instagram";
+  return `
+    <article class="card-wrap">
+      <a class="card" href="${item.href}" target="_blank" rel="noopener" aria-label="${esc(item.title)} — open on ${where}">
+        <div class="thumb">${media}<span class="go">${where} ↗</span></div>
+        <div class="meta">
+          <span class="n">${String(n).padStart(2, "0")}</span>
+          <span class="t">${esc(item.title)}</span>
+          <span class="r">${esc(item.roles)}</span>
+        </div>
+      </a>
+      ${item.extra ? `<div class="meta"><span></span><a class="x" href="${item.extra.href}" target="_blank" rel="noopener">${esc(item.extra.label)} ↗</a></div>` : ""}
+    </article>`;
+}
+
+const works = document.getElementById("works");
+works.innerHTML = GROUPS.map(g => `
+  <section class="group" data-key="${g.key}" id="${g.key}">
+    <h2 class="label">${g.name} — ${g.items.length}</h2>
+    <div class="grid ${g.layout === "ig" ? "ig" : ""}">${g.items.map((it, i) => cardHTML(it, i + 1)).join("")}</div>
+  </section>`).join("");
+
+const total = GROUPS.reduce((a, g) => a + g.items.length, 0);
+const filters = document.getElementById("filters");
+filters.innerHTML =
+  `<button aria-pressed="true" data-f="all">All<sup>${total}</sup></button>` +
+  GROUPS.map(g => `<button aria-pressed="false" data-f="${g.key}">${g.name}<sup>${g.items.length}</sup></button>`).join("") +
+  `<span class="count">${total} links</span>`;
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("section.group").forEach(s =>
+    s.classList.toggle("hidden", b.dataset.f !== "all" && s.dataset.key !== b.dataset.f));
+  const top = document.querySelector(".nav").offsetTop;
+  if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+});
+
+const y = new Date().getFullYear();
+document.getElementById("year").textContent = y;
+document.getElementById("yy").textContent = String(y).slice(2);
+</script>
+</body>
+</html>
