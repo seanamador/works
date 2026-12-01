@@ -210,7 +210,9 @@ function renderMain() {
   const list = ordered(s);
   const manual = s.sort === "manual";
   const isPhoto = s.layout === "photo";
-  const targets = data.sections.filter(t => (t.layout === "photo") === isPhoto);
+  // uploaded photos stay in photo sections, YouTube stays out of them, Instagram can go anywhere
+  const targetsFor = it => data.sections.filter(t =>
+    it.kind === "ig" || (t.layout === "photo") === (it.kind === "photo"));
   const hint = isPhoto
     ? "Dates are never shown on the site — they only set the order."
     : "Dates are never shown on the site — they only set the order. Dates for links are filled in automatically; change them if needed.";
@@ -229,7 +231,8 @@ function renderMain() {
     ${isPhoto ? `
       ${status.cloudinary ? "" : `<p class="note warn">Cloudinary isn't set up yet. Copy <b>.env.example</b> to <b>.env</b>, add your keys, then restart the admin.</p>`}
       <div class="drop" id="drop" tabindex="0" role="button"><strong>Drop photos here or click to upload</strong><span class="note">JPG, PNG, WebP, HEIC · they go to Cloudinary${status.folder ? " → " + esc(status.folder) : ""}</span></div>
-      <div class="uploads" id="uploads"></div>`
+      <div class="uploads" id="uploads"></div>
+      <form class="add" id="addform"><input type="url" id="addurl" placeholder="…or paste an Instagram post link to add it as a photo" required><button class="btn primary">Add</button></form>`
     : `<form class="add" id="addform"><input type="url" id="addurl" placeholder="Paste a YouTube or Instagram link to add it here" required><button class="btn primary">Add</button></form>`}
     <p class="note">${hint}</p>
     <div class="rows">${list.length ? list.map((it, i) => `
@@ -247,7 +250,7 @@ function renderMain() {
           <label class="toggle"><input type="checkbox" data-f="visible" ${it.visible !== false ? "checked" : ""}> <span class="up">Shown on site</span></label>
         </div>
         <div class="ops">
-          ${targets.length > 1 ? `<select data-act="move" aria-label="Move to section">${targets.map(t => `<option value="${esc(t.key)}" ${t.key === s.key ? "selected" : ""}>${t.key === s.key ? "Move to…" : esc(t.name)}</option>`).join("")}</select>` : ""}
+          ${targetsFor(it).length > 1 ? `<select data-act="move" aria-label="Move to section">${targetsFor(it).map(t => `<option value="${esc(t.key)}" ${t.key === s.key ? "selected" : ""}>${t.key === s.key ? "Move to…" : esc(t.name)}</option>`).join("")}</select>` : ""}
           <button class="del" data-act="del">Remove</button>
         </div>
       </div>`).join("") : `<div class="empty">${isPhoto ? "No photos yet — upload some above." : "Nothing here yet."}</div>`}
@@ -271,6 +274,7 @@ function wireSection() {
     const btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Adding…";
     try {
       const r = await api("/api/resolve", { method: "POST", body: JSON.stringify({ url: $("#addurl").value }) });
+      if (s.layout === "photo" && r.kind !== "ig") throw new Error("Only Instagram links can go in a photo section — upload the photo instead");
       const dupe = data.sections.flatMap(x => x.items.map(i => [x, i])).find(([, i]) => i.id === r.id);
       if (dupe) throw new Error(`Already in “${dupe[0].name}”: ${dupe[1].title}`);
       s.items.unshift({ id: r.id, kind: r.kind, ref: r.ref, title: r.title || "Untitled", details: "", date: r.date || today(), visible: true, ...(r.views ? { views: r.views } : {}) });
