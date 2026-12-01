@@ -331,45 +331,6 @@
       ]
     },
     {
-      "key": "film",
-      "name": "Commercial Films",
-      "layout": "video",
-      "sort": "date-desc",
-      "visible": true,
-      "items": [
-        {
-          "id": "yt-ueVaeg78kyU",
-          "kind": "yt",
-          "ref": "ueVaeg78kyU",
-          "title": "B&B Italia Outdoor x Liz Uy",
-          "details": "Directing, DOP, Cam Op, Editor",
-          "date": "2023-03-08",
-          "visible": true,
-          "views": 90
-        },
-        {
-          "id": "yt-aQhILkw-oxQ",
-          "kind": "yt",
-          "ref": "aQhILkw-oxQ",
-          "title": "B&B Italia x Martine Ho",
-          "details": "Directing, DOP, Cam Op, Editor",
-          "date": "2023-05-30",
-          "visible": true,
-          "views": 700
-        },
-        {
-          "id": "yt-iyZAe9axr0c",
-          "kind": "yt",
-          "ref": "iyZAe9axr0c",
-          "title": "B&B Italia — Celebrates Filipino Heritage",
-          "details": "Directing, DOP, Cam Op, Editor",
-          "date": "2023-06-18",
-          "visible": true,
-          "views": 80
-        }
-      ]
-    },
-    {
       "key": "fashion",
       "name": "Fashion / Lifestyle / Commercial",
       "layout": "post",
@@ -586,6 +547,36 @@
           "details": "Director, DOP, Cam Op, Editor",
           "date": "2021-02-19",
           "visible": true
+        },
+        {
+          "id": "yt-ueVaeg78kyU",
+          "kind": "yt",
+          "ref": "ueVaeg78kyU",
+          "title": "B&B Italia Outdoor x Liz Uy",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-03-08",
+          "visible": true,
+          "views": 90
+        },
+        {
+          "id": "yt-aQhILkw-oxQ",
+          "kind": "yt",
+          "ref": "aQhILkw-oxQ",
+          "title": "B&B Italia x Martine Ho",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-05-30",
+          "visible": true,
+          "views": 700
+        },
+        {
+          "id": "yt-iyZAe9axr0c",
+          "kind": "yt",
+          "ref": "iyZAe9axr0c",
+          "title": "B&B Italia — Celebrates Filipino Heritage",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-06-18",
+          "visible": true,
+          "views": 80
         }
       ]
     },

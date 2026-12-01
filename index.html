@@ -144,6 +144,9 @@
 
   /* photography */
   .grid.photo .thumb { aspect-ratio: 4 / 5; }
+  .grid.ig { grid-auto-flow: row dense; } /* back-fill the gap a two-tile card can leave */
+  .grid.ig .card-wrap.wide { grid-column: span 2; }
+  .grid.ig .card-wrap.wide .thumb { aspect-ratio: 8 / 5; } /* same height as a 4:5 tile next to it */
   dialog.player.ph { width: auto; min-width: min(92vw, 480px); max-width: 92vw; }
   .player.ph .frame { aspect-ratio: auto; background: transparent; }
   .player.ph .frame img { display: block; margin: 0 auto; max-width: 92vw; max-height: 80vh; width: auto; height: auto; }
@@ -269,10 +272,12 @@ function mediaHTML(it) {
 }
 
 let ALL = [];
-function cardHTML(it, n) {
+function cardHTML(it, n, layout) {
+  // in a tall-tile (post) grid, a YouTube video spans two tiles so it keeps its widescreen frame
+  const wide = layout === "post" && it.kind === "yt";
   const label = it.kind === "photo" ? "View" : "Play";
   return `
-    <article class="card-wrap">
+    <article class="card-wrap${wide ? " wide" : ""}">
       <a class="card" href="${esc(hrefOf(it))}" data-i="${it._i}" aria-label="${label} ${esc(it.title)}">
         <div class="thumb">${mediaHTML(it)}<span class="go">${label}</span></div>
         <div class="meta">
@@ -296,7 +301,7 @@ function render(data) {
   works.innerHTML = secs.map(s => `
     <section class="group" data-key="${esc(s.key)}" id="${esc(s.key)}">
       <h2 class="label">${esc(s.name)} — ${s.shown.length}</h2>
-      <div class="grid ${s.layout === "post" ? "ig" : s.layout === "photo" ? "photo" : ""}">${s.shown.map((it, i) => cardHTML(it, i + 1)).join("")}</div>
+      <div class="grid ${s.layout === "post" ? "ig" : s.layout === "photo" ? "photo" : ""}">${s.shown.map((it, i) => cardHTML(it, i + 1, s.layout)).join("")}</div>
     </section>`).join("");
   filters.innerHTML =
     `<button aria-pressed="true" data-f="all">All<sup>${ALL.length}</sup></button>` +
