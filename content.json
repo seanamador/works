@@ -595,7 +595,17 @@
       "layout": "photo",
       "sort": "date-desc",
       "visible": true,
-      "items": []
+      "items": [
+        {
+          "id": "ig-Ddi57rvk87b",
+          "kind": "ig",
+          "ref": "p/Ddi57rvk87b",
+          "title": "Untitled",
+          "details": "",
+          "date": "2026-09-21",
+          "visible": true
+        }
+      ]
     },
     {
       "key": "social",
