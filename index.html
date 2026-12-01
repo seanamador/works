@@ -126,6 +126,13 @@
   .reach .mega a:hover { opacity: .45; }
   footer { display: flex; justify-content: space-between; padding-bottom: 16px; font-size: 10px; text-transform: uppercase; font-weight: 600; }
 
+  /* photography */
+  .grid.photo .thumb { aspect-ratio: 4 / 5; }
+  dialog.player.ph { width: auto; min-width: min(92vw, 480px); max-width: 92vw; }
+  .player.ph .frame { aspect-ratio: auto; background: transparent; }
+  .player.ph .frame img { display: block; margin: 0 auto; max-width: 92vw; max-height: 80vh; width: auto; height: auto; }
+  .player.ph .bar .ttl small { white-space: pre-line; text-transform: none; }
+
   .hidden { display: none !important; }
 
   /* on-page player */
@@ -221,109 +228,63 @@
 </dialog>
 
 <script>
-/* Every link from the SEANAMADOR-PORTFOLIO Canva deck (pages 1–10). */
-const YT = (id, title, roles) => ({ kind: "yt", id, title, roles, href: `https://www.youtube.com/watch?v=${id}` });
-const IG = (path, title, roles, extra) => ({ kind: "ig", path, title, roles, extra, href: `https://www.instagram.com/${path}/` });
+/* Works are loaded from content.json — edit them with the local admin (admin/server.py). */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const cld = (url, t) => String(url).replace("/upload/", `/upload/${t}/`);
+const hrefOf = it => it.kind === "yt" ? `https://www.youtube.com/watch?v=${it.ref}`
+  : it.kind === "ig" ? `https://www.instagram.com/${it.ref}/` : it.src;
 
-const GROUPS = [
-  { key: "mv", name: "Music Videos", layout: "yt", items: [
-    YT("qVK4D-UAytI", "Denise Julia — Twin Flames (feat. Thủy)", "Director, DOP, Editor"),
-    YT("Vp-nlN-X2fY", "Tiana Kocher — Location", "Director, DOP, Editor"),
-    YT("qqYuRK6HBn4", "My Mind — Sarah Geronimo & Billy Crawford", "DOP, Camera Operator"),
-    YT("O40PvK_eX9g", "Gupit — The Juans & Alamat", "Director, DOP, Editor"),
-    YT("BbiL6T3_27k", "Maitim Na Mahika — JRoa feat. YuriDope & Blaster", "Director, DOP, Editor"),
-    YT("U4pwr4ai860", "Langga — Wilbert Ross", "Director, DOP, Editor"),
-    YT("zwSO2U-XNMY", "Al James — Atin-Atin Lang feat. Flow G", "DOP, Cam Op, Light Director"),
-    YT("SWu2N6PJGu4", "Sugar Rush — ALLMO$T", "Director, DOP, Editor"),
-    YT("KhBRYC6SRsI", "Dione — Bling Bling", "Co-Director, DOP, Light Director, Colorist"),
-    YT("xjc55SlIYpA", "Crashing — O $ide Mafia x Tu$ Brothers", "DOP, Camera Operator"),
-    YT("W3AlV2e2s6A", "Low — ALLMO$T", "Director, DOP, Editor"),
-    YT("5zW4P_WpJ-U", "Lunod — HORI7ON", "Director, DOP, Editor"),
-    YT("eAs_CiYBlK4", "Gusto With Ya — DENȲ", "Co-Director, DOP, Cam Op"),
-    YT("VDWwvyPmZOs", "Better Than He Does — Denise Julia", "Director, DOP, Editor"),
-    YT("Nx4tD2oxnBc", "Shout Out — 1st.One", "Co-Director, DOP, Light Director, Colorist"),
-    YT("P4Kxxl_JoZA", "18 (Dyésiotso) — Alex Bruce", "Director, DOP, Editor"),
-    YT("_qZWzEWpf3k", "Alam Ko Na — DENȲ", "DOP, Camera Operator"),
-    YT("vun27wb1dDU", "Butterflies — Denise Julia", "Co-Director, DOP, Light Director"),
-    YT("dq4DuEBkdU0", "Don't Love The Same — DENȲ x FILA", "DOP, Cam Op, Light Director"),
-    YT("TMMSrXBOuao", "Feel So Good — Jetter", "DOP, Light Director"),
-    YT("63gbfDA-VSU", "Halina Sa Arena — Gloc 9", "DOP, Camera Operator, Light Director"),
-    YT("i8UWwdXBVDo", "Usapan — Cean Jr., Because", "Director, DOP, Editor"),
-    YT("dKxaWrLmASw", "Ikot — Jom, Crakky", "Director, DOP, Editor"),
-    YT("zkFSZwpbpko", "You Are The One (Ttak Maja Nuh) — 1st.One", "Co-Director, DOP, Light Director, Co-Editor"),
-  ]},
-  { key: "film", name: "Commercial Films", layout: "yt", items: [
-    YT("ueVaeg78kyU", "B&B Italia Outdoor x Liz Uy", "Directing, DOP, Cam Op, Editor"),
-    YT("aQhILkw-oxQ", "B&B Italia x Martine Ho", "Directing, DOP, Cam Op, Editor"),
-    YT("iyZAe9axr0c", "B&B Italia — Celebrates Filipino Heritage", "Directing, DOP, Cam Op, Editor"),
-  ]},
-  { key: "fashion", name: "Fashion / Lifestyle / Commercial", layout: "ig", items: [
-    IG("reel/C474EWSh7-Z", "Sealy PH x Ballet Philippines", "Directing, DOP, Cam Op, Editor"),
-    IG("reel/DQMBnDJjYos", "Sealy PH x Jackielou Blanco", "Directing, DOP, Cam Op, Editor"),
-    IG("reel/C9fatamIgUn", "Lanuuk Summer Campaign", "Directing, DOP, Cam Op, Editor"),
-    IG("reel/DRKkli7iJfs", "Lanuuk Summer Campaign", "Directing, DOP, Cam Op, Editor"),
-    IG("reel/CxPOrllJUoQ", "Arcadia Beauty Campaign", "Directing, DOP, Cam Op, Editor"),
-    IG("reel/DON9XnOkpSI", "Fashion Campaign — 01", "Fashion / Commercial"),
-    IG("reel/DPWDj3LCB04", "Fashion Campaign — 02", "Fashion / Commercial"),
-    IG("reel/DP6GvAbCB6-", "Fashion Campaign — 03", "Fashion / Commercial"),
-    IG("reel/DPqp9DrCPBA", "Fashion Campaign — 04", "Fashion / Commercial"),
-    IG("reel/DRj5DJbEu_y", "Fashion Campaign — 05", "Fashion / Commercial"),
-    IG("reel/DQjTgM-CO0_", "Makette Campaign (UAE)", "Editor"),
-    IG("reel/DST2VJKj_LF", "Alphons Campaign — 01", "Co-Director, DOP, Cam Op, Editor"),
-    IG("reel/DOa1S4Jj4Al", "Alphons Campaign — 02", "Co-Director, DOP, Cam Op, Editor"),
-    IG("p/CcN1rp1ltNj", "Puey Quiñones Couture Collection", "Director, DOP, Cam Op, Editor",
-       { label: "About Puey Quiñones", href: "https://en.wikipedia.org/wiki/Puey_Qui%C3%B1ones" }),
-    IG("p/CZeCsFKlIZp", "Rei Germar x LV", "Director, DOP, Cam Op, Editor"),
-    IG("p/CZVgMB3Faru", "Kylie Verzosa x Huawei — 01", "Director, DOP, Cam Op, Editor"),
-    IG("p/CY88n1OlqJj", "Kylie Verzosa x Huawei — 02", "Director, DOP, Cam Op, Editor"),
-    IG("p/CXIeVtqlNqZ", "Maison Métisse Campaign", "Director, DOP, Cam Op, Editor"),
-    IG("p/CO7JKnllKz9", "Get Ready With Me Cosmetics", "Director, DOP, Cam Op, Editor"),
-    IG("p/CLeJOfoFgKq", "Patisserie Le Choux-Colat by Chef Ely", "Director, DOP, Cam Op, Editor"),
-  ]},
-  { key: "social", name: "Selected Social", layout: "ig", items: [
-    "p/CLPA3aKLvMJ","p/CKtTqDEl1cP","p/CX2IUmsFQsz","p/CcP9b1jFQ-W","p/DBuSLMjNrmC",
-    "p/DTKJ9UhEY04","p/DHCsVObz0Uf","p/DAS50EGR9_e","p/CdIp0QZFXPq",
-  ].map((p, i) => IG(p, `Selected Work — ${String(i + 1).padStart(2, "0")}`, "Instagram post")) },
-];
+function ordered(sec) {
+  const v = (sec.items || []).filter(i => i.visible !== false);
+  const by = (a, b) => (a.date || "").localeCompare(b.date || "");
+  if (sec.sort === "date-desc") v.sort((a, b) => by(b, a));
+  else if (sec.sort === "date-asc") v.sort(by);
+  return v; // "manual" keeps the order set in the admin
+}
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+function mediaHTML(it) {
+  if (it.kind === "yt") return `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${it.ref}/hqdefault.jpg">`;
+  if (it.kind === "ig") return `<iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" scrolling="no" src="https://www.instagram.com/${it.ref}/embed/"></iframe>`;
+  return `<img loading="lazy" alt="${esc(it.title)}" src="${cld(it.src, "f_auto,q_auto,c_fill,g_auto,w_720,h_900")}">`;
+}
 
-function cardHTML(item, n) {
-  const media = item.kind === "yt"
-    ? `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg">`
-    : `<iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" scrolling="no"
-         src="https://www.instagram.com/${item.path}/embed/"></iframe>`;
-  const where = item.kind === "yt" ? "YouTube" : "Instagram";
+let ALL = [];
+function cardHTML(it, n) {
+  const label = it.kind === "photo" ? "View" : "Play";
   return `
     <article class="card-wrap">
-      <a class="card" href="${item.href}" data-i="${item.i}" aria-label="Play ${esc(item.title)}">
-        <div class="thumb">${media}<span class="go">Play</span></div>
+      <a class="card" href="${esc(hrefOf(it))}" data-i="${it._i}" aria-label="${label} ${esc(it.title)}">
+        <div class="thumb">${mediaHTML(it)}<span class="go">${label}</span></div>
         <div class="meta">
           <span class="n">${String(n).padStart(2, "0")}</span>
-          <span class="t">${esc(item.title)}</span>
-          <span class="r">${esc(item.roles)}</span>
+          <span class="t">${esc(it.title)}</span>
+          ${it.details ? `<span class="r">${esc(it.details)}</span>` : ""}
         </div>
       </a>
-      ${item.extra ? `<div class="meta"><span></span><a class="x" href="${item.extra.href}" target="_blank" rel="noopener">${esc(item.extra.label)} ↗</a></div>` : ""}
+      ${it.link && it.link.href ? `<div class="meta"><span></span><a class="x" href="${esc(it.link.href)}" target="_blank" rel="noopener">${esc(it.link.label || "More")} ↗</a></div>` : ""}
     </article>`;
 }
 
-const ALL = GROUPS.flatMap(g => g.items);
-ALL.forEach((it, i) => { it.i = i; });
-
 const works = document.getElementById("works");
-works.innerHTML = GROUPS.map(g => `
-  <section class="group" data-key="${g.key}" id="${g.key}">
-    <h2 class="label">${g.name} — ${g.items.length}</h2>
-    <div class="grid ${g.layout === "ig" ? "ig" : ""}">${g.items.map((it, i) => cardHTML(it, i + 1)).join("")}</div>
-  </section>`).join("");
-
-const total = GROUPS.reduce((a, g) => a + g.items.length, 0);
 const filters = document.getElementById("filters");
-filters.innerHTML =
-  `<button aria-pressed="true" data-f="all">All<sup>${total}</sup></button>` +
-  GROUPS.map(g => `<button aria-pressed="false" data-f="${g.key}">${g.name}<sup>${g.items.length}</sup></button>`).join("") +
-  `<span class="count">${total} links</span>`;
+
+function render(data) {
+  const secs = (data.sections || []).filter(s => s.visible !== false)
+    .map(s => ({ ...s, shown: ordered(s) })).filter(s => s.shown.length);
+  ALL = secs.flatMap(s => s.shown);
+  ALL.forEach((it, i) => { it._i = i; });
+  works.innerHTML = secs.map(s => `
+    <section class="group" data-key="${esc(s.key)}" id="${esc(s.key)}">
+      <h2 class="label">${esc(s.name)} — ${s.shown.length}</h2>
+      <div class="grid ${s.layout === "post" ? "ig" : s.layout === "photo" ? "photo" : ""}">${s.shown.map((it, i) => cardHTML(it, i + 1)).join("")}</div>
+    </section>`).join("");
+  filters.innerHTML =
+    `<button aria-pressed="true" data-f="all">All<sup>${ALL.length}</sup></button>` +
+    secs.map(s => `<button aria-pressed="false" data-f="${esc(s.key)}">${esc(s.name)}<sup>${s.shown.length}</sup></button>`).join("") +
+    `<span class="count">${ALL.length} works</span>`;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
 filters.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -333,23 +294,23 @@ filters.addEventListener("click", e => {
   if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
 });
 
-/* Play on the page instead of leaving the site */
+/* Play / view on the page instead of leaving the site */
 const player = document.getElementById("player");
 const frame = player.querySelector(".frame");
 let current = -1;
 function openPlayer(i) {
   const it = ALL[i]; if (!it) return;
   current = i;
-  const yt = it.kind === "yt";
-  player.classList.toggle("ig", !yt);
-  player.querySelector(".ttl").innerHTML = `${esc(it.title)}<small>${esc(it.roles)}</small>`;
+  player.classList.toggle("ig", it.kind === "ig");
+  player.classList.toggle("ph", it.kind === "photo");
+  player.querySelector(".ttl").innerHTML = `${esc(it.title)}${it.details ? `<small>${esc(it.details)}</small>` : ""}`;
   const ext = player.querySelector(".ext");
-  ext.href = it.href; ext.textContent = (yt ? "YouTube" : "Instagram") + " ↗";
-  frame.innerHTML = yt
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${it.id}?autoplay=1&rel=0&playsinline=1" title="${esc(it.title)}"
-         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-    : `<iframe src="https://www.instagram.com/${it.path}/embed/" title="${esc(it.title)}"
-         allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  ext.href = hrefOf(it);
+  ext.textContent = (it.kind === "yt" ? "YouTube" : it.kind === "ig" ? "Instagram" : "Full size") + " ↗";
+  frame.innerHTML =
+    it.kind === "yt" ? `<iframe src="https://www.youtube-nocookie.com/embed/${it.ref}?autoplay=1&rel=0&playsinline=1" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : it.kind === "ig" ? `<iframe src="https://www.instagram.com/${it.ref}/embed/" title="${esc(it.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
+    : `<img alt="${esc(it.title)}" src="${cld(it.src, "f_auto,q_auto,c_limit,w_2200,h_2200")}">`;
   if (!player.open) player.showModal();
 }
 function closePlayer() { if (player.open) player.close(); frame.innerHTML = ""; }
@@ -365,10 +326,15 @@ document.addEventListener("keydown", e => {
 });
 works.addEventListener("click", e => {
   const a = e.target.closest("a.card"); if (!a) return;
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let modified clicks open a new tab
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // modified clicks open a new tab
   e.preventDefault();
   openPlayer(+a.dataset.i);
 });
+
+fetch("content.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => { works.innerHTML = `<p class="label" style="padding:60px 0">Couldn't load works — refresh to try again</p>`; });
 
 const y = new Date().getFullYear();
 document.getElementById("year").textContent = y;

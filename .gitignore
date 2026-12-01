@@ -1,0 +1,6 @@
+# Cloudinary keys — never commit
+.env
+# local admin backups of content.json
+admin/backups/
+__pycache__/
+.DS_Store

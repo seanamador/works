@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "key": "mv",
+      "name": "Music Videos",
+      "layout": "video",
+      "sort": "date-desc",
+      "visible": true,
+      "items": [
+        {
+          "id": "yt-qVK4D-UAytI",
+          "kind": "yt",
+          "ref": "qVK4D-UAytI",
+          "title": "Denise Julia — Twin Flames (feat. Thủy)",
+          "details": "Director, DOP, Editor",
+          "date": "2024-08-17",
+          "visible": true
+        },
+        {
+          "id": "yt-Vp-nlN-X2fY",
+          "kind": "yt",
+          "ref": "Vp-nlN-X2fY",
+          "title": "Tiana Kocher — Location",
+          "details": "Director, DOP, Editor",
+          "date": "2025-02-01",
+          "visible": true
+        },
+        {
+          "id": "yt-qqYuRK6HBn4",
+          "kind": "yt",
+          "ref": "qqYuRK6HBn4",
+          "title": "My Mind — Sarah Geronimo & Billy Crawford",
+          "details": "DOP, Camera Operator",
+          "date": "2024-02-16",
+          "visible": true
+        },
+        {
+          "id": "yt-O40PvK_eX9g",
+          "kind": "yt",
+          "ref": "O40PvK_eX9g",
+          "title": "Gupit — The Juans & Alamat",
+          "details": "Director, DOP, Editor",
+          "date": "2024-06-14",
+          "visible": true
+        },
+        {
+          "id": "yt-BbiL6T3_27k",
+          "kind": "yt",
+          "ref": "BbiL6T3_27k",
+          "title": "Maitim Na Mahika — JRoa feat. YuriDope & Blaster",
+          "details": "Director, DOP, Editor",
+          "date": "2022-11-12",
+          "visible": true
+        },
+        {
+          "id": "yt-U4pwr4ai860",
+          "kind": "yt",
+          "ref": "U4pwr4ai860",
+          "title": "Langga — Wilbert Ross",
+          "details": "Director, DOP, Editor",
+          "date": "2022-08-26",
+          "visible": true
+        },
+        {
+          "id": "yt-zwSO2U-XNMY",
+          "kind": "yt",
+          "ref": "zwSO2U-XNMY",
+          "title": "Al James — Atin-Atin Lang feat. Flow G",
+          "details": "DOP, Cam Op, Light Director",
+          "date": "2023-08-18",
+          "visible": true
+        },
+        {
+          "id": "yt-SWu2N6PJGu4",
+          "kind": "yt",
+          "ref": "SWu2N6PJGu4",
+          "title": "Sugar Rush — ALLMO$T",
+          "details": "Director, DOP, Editor",
+          "date": "2023-03-12",
+          "visible": true
+        },
+        {
+          "id": "yt-KhBRYC6SRsI",
+          "kind": "yt",
+          "ref": "KhBRYC6SRsI",
+          "title": "Dione — Bling Bling",
+          "details": "Co-Director, DOP, Light Director, Colorist",
+          "date": "2022-04-29",
+          "visible": true
+        },
+        {
+          "id": "yt-xjc55SlIYpA",
+          "kind": "yt",
+          "ref": "xjc55SlIYpA",
+          "title": "Crashing — O $ide Mafia x Tu$ Brothers",
+          "details": "DOP, Camera Operator",
+          "date": "2023-03-19",
+          "visible": true
+        },
+        {
+          "id": "yt-W3AlV2e2s6A",
+          "kind": "yt",
+          "ref": "W3AlV2e2s6A",
+          "title": "Low — ALLMO$T",
+          "details": "Director, DOP, Editor",
+          "date": "2024-03-22",
+          "visible": true
+        },
+        {
+          "id": "yt-5zW4P_WpJ-U",
+          "kind": "yt",
+          "ref": "5zW4P_WpJ-U",
+          "title": "Lunod — HORI7ON",
+          "details": "Director, DOP, Editor",
+          "date": "2026-02-20",
+          "visible": true
+        },
+        {
+          "id": "yt-eAs_CiYBlK4",
+          "kind": "yt",
+          "ref": "eAs_CiYBlK4",
+          "title": "Gusto With Ya — DENȲ",
+          "details": "Co-Director, DOP, Cam Op",
+          "date": "2021-05-28",
+          "visible": true
+        },
+        {
+          "id": "yt-VDWwvyPmZOs",
+          "kind": "yt",
+          "ref": "VDWwvyPmZOs",
+          "title": "Better Than He Does — Denise Julia",
+          "details": "Director, DOP, Editor",
+          "date": "2024-10-24",
+          "visible": true
+        },
+        {
+          "id": "yt-Nx4tD2oxnBc",
+          "kind": "yt",
+          "ref": "Nx4tD2oxnBc",
+          "title": "Shout Out — 1st.One",
+          "details": "Co-Director, DOP, Light Director, Colorist",
+          "date": "2022-01-14",
+          "visible": true
+        },
+        {
+          "id": "yt-P4Kxxl_JoZA",
+          "kind": "yt",
+          "ref": "P4Kxxl_JoZA",
+          "title": "18 (Dyésiotso) — Alex Bruce",
+          "details": "Director, DOP, Editor",
+          "date": "2025-02-11",
+          "visible": true
+        },
+        {
+          "id": "yt-_qZWzEWpf3k",
+          "kind": "yt",
+          "ref": "_qZWzEWpf3k",
+          "title": "Alam Ko Na — DENȲ",
+          "details": "DOP, Camera Operator",
+          "date": "2023-04-09",
+          "visible": true
+        },
+        {
+          "id": "yt-vun27wb1dDU",
+          "kind": "yt",
+          "ref": "vun27wb1dDU",
+          "title": "Butterflies — Denise Julia",
+          "details": "Co-Director, DOP, Light Director",
+          "date": "2023-02-26",
+          "visible": true
+        },
+        {
+          "id": "yt-dq4DuEBkdU0",
+          "kind": "yt",
+          "ref": "dq4DuEBkdU0",
+          "title": "Don't Love The Same — DENȲ x FILA",
+          "details": "DOP, Cam Op, Light Director",
+          "date": "2024-05-08",
+          "visible": true
+        },
+        {
+          "id": "yt-TMMSrXBOuao",
+          "kind": "yt",
+          "ref": "TMMSrXBOuao",
+          "title": "Feel So Good — Jetter",
+          "details": "DOP, Light Director",
+          "date": "2025-01-31",
+          "visible": true
+        },
+        {
+          "id": "yt-63gbfDA-VSU",
+          "kind": "yt",
+          "ref": "63gbfDA-VSU",
+          "title": "Halina Sa Arena — Gloc 9",
+          "details": "DOP, Camera Operator, Light Director",
+          "date": "2023-11-23",
+          "visible": true
+        },
+        {
+          "id": "yt-i8UWwdXBVDo",
+          "kind": "yt",
+          "ref": "i8UWwdXBVDo",
+          "title": "Usapan — Cean Jr., Because",
+          "details": "Director, DOP, Editor",
+          "date": "2023-09-16",
+          "visible": true
+        },
+        {
+          "id": "yt-dKxaWrLmASw",
+          "kind": "yt",
+          "ref": "dKxaWrLmASw",
+          "title": "Ikot — Jom, Crakky",
+          "details": "Director, DOP, Editor",
+          "date": "2023-02-20",
+          "visible": true
+        },
+        {
+          "id": "yt-zkFSZwpbpko",
+          "kind": "yt",
+          "ref": "zkFSZwpbpko",
+          "title": "You Are The One (Ttak Maja Nuh) — 1st.One",
+          "details": "Co-Director, DOP, Light Director, Co-Editor",
+          "date": "2020-07-30",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "film",
+      "name": "Commercial Films",
+      "layout": "video",
+      "sort": "date-desc",
+      "visible": true,
+      "items": [
+        {
+          "id": "yt-ueVaeg78kyU",
+          "kind": "yt",
+          "ref": "ueVaeg78kyU",
+          "title": "B&B Italia Outdoor x Liz Uy",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-03-08",
+          "visible": true
+        },
+        {
+          "id": "yt-aQhILkw-oxQ",
+          "kind": "yt",
+          "ref": "aQhILkw-oxQ",
+          "title": "B&B Italia x Martine Ho",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-05-30",
+          "visible": true
+        },
+        {
+          "id": "yt-iyZAe9axr0c",
+          "kind": "yt",
+          "ref": "iyZAe9axr0c",
+          "title": "B&B Italia — Celebrates Filipino Heritage",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-06-18",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "fashion",
+      "name": "Fashion / Lifestyle / Commercial",
+      "layout": "post",
+      "sort": "date-desc",
+      "visible": true,
+      "items": [
+        {
+          "id": "ig-C474EWSh7-Z",
+          "kind": "ig",
+          "ref": "reel/C474EWSh7-Z",
+          "title": "Sealy PH x Ballet Philippines",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2024-03-25",
+          "visible": true
+        },
+        {
+          "id": "ig-DQMBnDJjYos",
+          "kind": "ig",
+          "ref": "reel/DQMBnDJjYos",
+          "title": "Sealy PH x Jackielou Blanco",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2025-10-24",
+          "visible": true
+        },
+        {
+          "id": "ig-C9fatamIgUn",
+          "kind": "ig",
+          "ref": "reel/C9fatamIgUn",
+          "title": "Lanuuk Summer Campaign",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2024-07-16",
+          "visible": true
+        },
+        {
+          "id": "ig-DRKkli7iJfs",
+          "kind": "ig",
+          "ref": "reel/DRKkli7iJfs",
+          "title": "Lanuuk Summer Campaign",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2025-11-17",
+          "visible": true
+        },
+        {
+          "id": "ig-CxPOrllJUoQ",
+          "kind": "ig",
+          "ref": "reel/CxPOrllJUoQ",
+          "title": "Arcadia Beauty Campaign",
+          "details": "Directing, DOP, Cam Op, Editor",
+          "date": "2023-09-16",
+          "visible": true
+        },
+        {
+          "id": "ig-DON9XnOkpSI",
+          "kind": "ig",
+          "ref": "reel/DON9XnOkpSI",
+          "title": "Fashion Campaign — 01",
+          "details": "Fashion / Commercial",
+          "date": "2025-09-05",
+          "visible": true
+        },
+        {
+          "id": "ig-DPWDj3LCB04",
+          "kind": "ig",
+          "ref": "reel/DPWDj3LCB04",
+          "title": "Fashion Campaign — 02",
+          "details": "Fashion / Commercial",
+          "date": "2025-10-03",
+          "visible": true
+        },
+        {
+          "id": "ig-DP6GvAbCB6-",
+          "kind": "ig",
+          "ref": "reel/DP6GvAbCB6-",
+          "title": "Fashion Campaign — 03",
+          "details": "Fashion / Commercial",
+          "date": "2025-10-17",
+          "visible": true
+        },
+        {
+          "id": "ig-DPqp9DrCPBA",
+          "kind": "ig",
+          "ref": "reel/DPqp9DrCPBA",
+          "title": "Fashion Campaign — 04",
+          "details": "Fashion / Commercial",
+          "date": "2025-10-11",
+          "visible": true
+        },
+        {
+          "id": "ig-DRj5DJbEu_y",
+          "kind": "ig",
+          "ref": "reel/DRj5DJbEu_y",
+          "title": "Fashion Campaign — 05",
+          "details": "Fashion / Commercial",
+          "date": "2025-11-27",
+          "visible": true
+        },
+        {
+          "id": "ig-DQjTgM-CO0_",
+          "kind": "ig",
+          "ref": "reel/DQjTgM-CO0_",
+          "title": "Makette Campaign (UAE)",
+          "details": "Editor",
+          "date": "2025-11-02",
+          "visible": true
+        },
+        {
+          "id": "ig-DST2VJKj_LF",
+          "kind": "ig",
+          "ref": "reel/DST2VJKj_LF",
+          "title": "Alphons Campaign — 01",
+          "details": "Co-Director, DOP, Cam Op, Editor",
+          "date": "2025-12-16",
+          "visible": true
+        },
+        {
+          "id": "ig-DOa1S4Jj4Al",
+          "kind": "ig",
+          "ref": "reel/DOa1S4Jj4Al",
+          "title": "Alphons Campaign — 02",
+          "details": "Co-Director, DOP, Cam Op, Editor",
+          "date": "2025-09-10",
+          "visible": true
+        },
+        {
+          "id": "ig-CcN1rp1ltNj",
+          "kind": "ig",
+          "ref": "p/CcN1rp1ltNj",
+          "title": "Puey Quiñones Couture Collection",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2022-04-11",
+          "visible": true,
+          "link": {
+            "label": "About Puey Quiñones",
+            "href": "https://en.wikipedia.org/wiki/Puey_Qui%C3%B1ones"
+          }
+        },
+        {
+          "id": "ig-CZeCsFKlIZp",
+          "kind": "ig",
+          "ref": "p/CZeCsFKlIZp",
+          "title": "Rei Germar x LV",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2022-02-02",
+          "visible": true
+        },
+        {
+          "id": "ig-CZVgMB3Faru",
+          "kind": "ig",
+          "ref": "p/CZVgMB3Faru",
+          "title": "Kylie Verzosa x Huawei — 01",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2022-01-30",
+          "visible": true
+        },
+        {
+          "id": "ig-CY88n1OlqJj",
+          "kind": "ig",
+          "ref": "p/CY88n1OlqJj",
+          "title": "Kylie Verzosa x Huawei — 02",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2022-01-20",
+          "visible": true
+        },
+        {
+          "id": "ig-CXIeVtqlNqZ",
+          "kind": "ig",
+          "ref": "p/CXIeVtqlNqZ",
+          "title": "Maison Métisse Campaign",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2021-12-06",
+          "visible": true
+        },
+        {
+          "id": "ig-CO7JKnllKz9",
+          "kind": "ig",
+          "ref": "p/CO7JKnllKz9",
+          "title": "Get Ready With Me Cosmetics",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2021-05-16",
+          "visible": true
+        },
+        {
+          "id": "ig-CLeJOfoFgKq",
+          "kind": "ig",
+          "ref": "p/CLeJOfoFgKq",
+          "title": "Patisserie Le Choux-Colat by Chef Ely",
+          "details": "Director, DOP, Cam Op, Editor",
+          "date": "2021-02-19",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "key": "photo",
+      "name": "Photography",
+      "layout": "photo",
+      "sort": "date-desc",
+      "visible": true,
+      "items": []
+    },
+    {
+      "key": "social",
+      "name": "Selected Social",
+      "layout": "post",
+      "sort": "date-desc",
+      "visible": true,
+      "items": [
+        {
+          "id": "ig-CLPA3aKLvMJ",
+          "kind": "ig",
+          "ref": "p/CLPA3aKLvMJ",
+          "title": "Selected Work — 01",
+          "details": "Instagram post",
+          "date": "2021-02-13",
+          "visible": true
+        },
+        {
+          "id": "ig-CKtTqDEl1cP",
+          "kind": "ig",
+          "ref": "p/CKtTqDEl1cP",
+          "title": "Selected Work — 02",
+          "details": "Instagram post",
+          "date": "2021-01-31",
+          "visible": true
+        },
+        {
+          "id": "ig-CX2IUmsFQsz",
+          "kind": "ig",
+          "ref": "p/CX2IUmsFQsz",
+          "title": "Selected Work — 03",
+          "details": "Instagram post",
+          "date": "2021-12-24",
+          "visible": true
+        },
+        {
+          "id": "ig-CcP9b1jFQ-W",
+          "kind": "ig",
+          "ref": "p/CcP9b1jFQ-W",
+          "title": "Selected Work — 04",
+          "details": "Instagram post",
+          "date": "2022-04-12",
+          "visible": true
+        },
+        {
+          "id": "ig-DBuSLMjNrmC",
+          "kind": "ig",
+          "ref": "p/DBuSLMjNrmC",
+          "title": "Selected Work — 05",
+          "details": "Instagram post",
+          "date": "2024-10-29",
+          "visible": true
+        },
+        {
+          "id": "ig-DTKJ9UhEY04",
+          "kind": "ig",
+          "ref": "p/DTKJ9UhEY04",
+          "title": "Selected Work — 06",
+          "details": "Instagram post",
+          "date": "2026-01-06",
+          "visible": true
+        },
+        {
+          "id": "ig-DHCsVObz0Uf",
+          "kind": "ig",
+          "ref": "p/DHCsVObz0Uf",
+          "title": "Selected Work — 07",
+          "details": "Instagram post",
+          "date": "2025-03-11",
+          "visible": true
+        },
+        {
+          "id": "ig-DAS50EGR9_e",
+          "kind": "ig",
+          "ref": "p/DAS50EGR9_e",
+          "title": "Selected Work — 08",
+          "details": "Instagram post",
+          "date": "2024-09-24",
+          "visible": true
+        },
+        {
+          "id": "ig-CdIp0QZFXPq",
+          "kind": "ig",
+          "ref": "p/CdIp0QZFXPq",
+          "title": "Selected Work — 09",
+          "details": "Instagram post",
+          "date": "2022-05-04",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}
