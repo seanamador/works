@@ -95,6 +95,7 @@
     font-size: clamp(44px, 8.4vw, 132px);
   }
   .about p { font-size: 13px; font-weight: 600; max-width: 34ch; line-height: 1.25; }
+  .about p + p { margin-top: .9em; }
 
   /* nav / filters */
   .nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -210,9 +211,9 @@
 </section>
 
 <div class="wrap">
-  <div class="split about">
-    <div class="label">About</div>
-    <p>A cinematographer and photographer producing high-quality visuals for brands, artists, and campaigns across music videos, commercials, lifestyle, and fashion.</p>
+  <div class="split about" id="about">
+    <div class="label" id="about-label">About</div>
+    <div id="about-text"><p>A cinematographer and photographer producing high-quality visuals for brands, artists, and campaigns across music videos, commercials, lifestyle, and fashion.</p></div>
   </div>
 </div>
 
@@ -302,7 +303,16 @@ function render(data) {
     secs.map(s => `<button aria-pressed="false" data-f="${esc(s.key)}">${esc(s.name)}<sup>${s.shown.length}</sup></button>`).join("") +
     `<span class="count">${ALL.length} works</span>`;
   renderFeatured(data);
+  renderAbout(data.about);
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+function renderAbout(a) {
+  if (!a) return; // keep the built-in text
+  document.getElementById("about").classList.toggle("hidden", a.visible === false);
+  document.getElementById("about-label").textContent = a.label || "About";
+  document.getElementById("about-text").innerHTML = String(a.text || "").split(/\n\s*\n/).filter(p => p.trim())
+    .map(p => `<p>${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("");
 }
 
 const fmtViews = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M"

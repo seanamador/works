@@ -691,5 +691,10 @@
   "featured": {
     "count": 5,
     "by": "views"
+  },
+  "about": {
+    "label": "About",
+    "text": "A cinematographer and photographer producing high-quality visuals for brands, artists, and campaigns across music videos, commercials, lifestyle, and fashion.",
+    "visible": true
   }
 }
