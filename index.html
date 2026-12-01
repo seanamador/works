@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sean Amador — Works</title>
 <meta name="description" content="Sean Amador — cinematographer and photographer producing visuals for brands, artists and campaigns across music videos, commercials, lifestyle and fashion.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -16,6 +21,7 @@
     --line: #e4e4e4;
     --tile: #f2f2f2;
     --pad: clamp(16px, 3vw, 44px);
+    --red: #e3262b;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --bg:#0b0b0b; --fg:#f4f4f4; --muted:#8d8d8d; --line:#232323; --tile:#161616; }
@@ -46,7 +52,26 @@
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .split > :last-child { min-width: 0; }
 
-  .hero { padding-top: clamp(80px, 16vh, 200px); padding-bottom: clamp(70px, 14vh, 170px); }
+  /* logo: the PNG's alpha is used as a mask so it takes the text colour */
+  .logo { display: inline-block; flex: none; aspect-ratio: 323 / 477; background: currentColor;
+    -webkit-mask: url(assets/logo.png) center / contain no-repeat; mask: url(assets/logo.png) center / contain no-repeat; }
+  .brand { display: inline-flex; align-items: center; gap: 7px; }
+  .brand .logo { height: 15px; }
+
+  /* hero banner: full-bleed photo, logo + name across it (Borcelle-style) */
+  .hero { position: relative; height: 100svh; min-height: 520px; max-height: 1100px; overflow: hidden;
+    background: #111; color: #fff; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 90px; z-index: 1;
+    background: linear-gradient(rgba(0,0,0,.55), transparent); }
+  .hero .top { position: relative; z-index: 2; }
+  .hero-mark { position: absolute; z-index: 2; left: 0; right: 0; top: 57%; transform: translateY(-50%);
+    display: flex; align-items: center; justify-content: center; gap: .16em;
+    color: var(--red); font-size: clamp(34px, 9.4vw, 150px); }
+  .hero-mark .logo { height: .82em; }
+  .hero-mark h1 { font-size: 1em; font-weight: 800; text-transform: uppercase; letter-spacing: -.045em;
+    line-height: .8; white-space: nowrap; padding-top: .04em; }
+  .about { padding-top: clamp(60px, 10vh, 120px); padding-bottom: 10px; }
   .mega {
     font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; line-height: .86;
     font-size: clamp(44px, 8.4vw, 132px);
@@ -141,17 +166,20 @@
 </head>
 <body>
 
-<header class="wrap top">
-  <div>Sean Amador</div>
-  <div>Reach out<br><a href="https://www.instagram.com/seanamador" target="_blank" rel="noopener">@seanamador</a></div>
-  <div>Works [ <span id="year"></span> ]</div>
-</header>
+<section class="hero">
+  <img class="hero-bg" src="assets/hero.webp" alt="" width="1536" height="1004" fetchpriority="high">
+  <header class="wrap top">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Sean Amador</div>
+    <div>Reach out<br><a href="https://www.instagram.com/seanamador" target="_blank" rel="noopener">@seanamador</a></div>
+    <div>Works [ <span id="year"></span> ]</div>
+  </header>
+  <div class="hero-mark">
+    <span class="logo" role="img" aria-label="Sean Amador logo"></span>
+    <h1>Sean Amador</h1>
+  </div>
+</section>
 
 <div class="wrap">
-  <div class="split hero">
-    <div></div>
-    <h1 class="mega">Sean<br>Amador<br>Cinema&shy;tographer</h1>
-  </div>
   <div class="split about">
     <div class="label">About</div>
     <p>A cinematographer and photographer producing high-quality visuals for brands, artists, and campaigns across music videos, commercials, lifestyle, and fashion.</p>
