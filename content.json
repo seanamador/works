@@ -366,6 +366,24 @@
       "visible": true,
       "items": [
         {
+          "id": "ig-DZ3-cgtuseU",
+          "kind": "ig",
+          "ref": "reel/DZ3-cgtuseU",
+          "title": "enigma beauty",
+          "details": "Co-Director , DOP, Editor",
+          "date": "2026-06-22",
+          "visible": true
+        },
+        {
+          "id": "ig-DXV3_d8jgQH",
+          "kind": "ig",
+          "ref": "reel/DXV3_d8jgQH",
+          "title": "enigma beauty | 𝗟𝗶𝗽𝗹𝗼𝗿𝗲 𝗙𝗶𝘅𝗶𝗻𝗴 𝗠𝗮𝘁𝘁𝗲 𝗟𝗶𝗽𝘀𝘁𝗶𝗰𝗸 Campaign",
+          "details": "Co-Director , DOP, Editor",
+          "date": "2026-04-20",
+          "visible": true
+        },
+        {
           "id": "ig-C474EWSh7-Z",
           "kind": "ig",
           "ref": "reel/C474EWSh7-Z",
