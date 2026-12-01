@@ -36,7 +36,7 @@
           "details": "DOP, Editor",
           "date": "2026-09-19",
           "visible": true,
-          "views": 1231969
+          "views": 1232075
         },
         {
           "id": "yt-9_g48EUSY7Q",
@@ -56,7 +56,7 @@
           "details": "DOP, Light Director, Editor",
           "date": "2026-08-26",
           "visible": true,
-          "views": 26853
+          "views": 26883
         },
         {
           "id": "yt-vEF029bAihk",
@@ -66,16 +66,7 @@
           "details": "Director , DOP, Editor",
           "date": "2026-07-31",
           "visible": true,
-          "views": 61709
-        },
-        {
-          "id": "ig-DW_FIHHk17k",
-          "kind": "ig",
-          "ref": "p/DW_FIHHk17k",
-          "title": "Ethan Allen x Bianca King",
-          "details": "Director, DOP, Editor",
-          "date": "2026-04-11",
-          "visible": true
+          "views": 61744
         },
         {
           "id": "yt-e1pcSau0Luc",
@@ -95,7 +86,7 @@
           "details": "DOP",
           "date": "2026-05-29",
           "visible": true,
-          "views": 694809
+          "views": 694874
         },
         {
           "id": "yt-qVK4D-UAytI",
@@ -135,7 +126,7 @@
           "details": "Director, DOP, Editor",
           "date": "2024-06-14",
           "visible": true,
-          "views": 737511
+          "views": 737551
         },
         {
           "id": "yt-BbiL6T3_27k",
@@ -145,7 +136,7 @@
           "details": "Director, DOP, Editor",
           "date": "2022-11-12",
           "visible": true,
-          "views": 1004662
+          "views": 1004682
         },
         {
           "id": "yt-U4pwr4ai860",
@@ -155,7 +146,7 @@
           "details": "Director, DOP, Editor",
           "date": "2022-08-26",
           "visible": true,
-          "views": 10561997
+          "views": 10562038
         },
         {
           "id": "yt-zwSO2U-XNMY",
@@ -165,7 +156,7 @@
           "details": "DOP, Cam Op, Light Director",
           "date": "2023-08-18",
           "visible": true,
-          "views": 37133718
+          "views": 37134008
         },
         {
           "id": "yt-SWu2N6PJGu4",
@@ -195,7 +186,7 @@
           "details": "DOP, Camera Operator",
           "date": "2023-03-19",
           "visible": true,
-          "views": 22395734
+          "views": 22395879
         },
         {
           "id": "yt-W3AlV2e2s6A",
@@ -205,7 +196,7 @@
           "details": "Director, DOP, Editor",
           "date": "2024-03-22",
           "visible": true,
-          "views": 307675
+          "views": 307677
         },
         {
           "id": "yt-5zW4P_WpJ-U",
@@ -225,7 +216,7 @@
           "details": "Co-Director, DOP, Cam Op",
           "date": "2021-05-28",
           "visible": true,
-          "views": 8206049
+          "views": 8206200
         },
         {
           "id": "yt-VDWwvyPmZOs",
@@ -245,7 +236,7 @@
           "details": "Co-Director, DOP, Light Director, Colorist",
           "date": "2022-01-14",
           "visible": true,
-          "views": 2115699
+          "views": 2115707
         },
         {
           "id": "yt-P4Kxxl_JoZA",
@@ -265,7 +256,7 @@
           "details": "DOP, Camera Operator",
           "date": "2023-04-09",
           "visible": true,
-          "views": 10966000
+          "views": 10968269
         },
         {
           "id": "yt-vun27wb1dDU",
@@ -275,7 +266,7 @@
           "details": "Co-Director, DOP, Light Director",
           "date": "2023-02-26",
           "visible": true,
-          "views": 7729379
+          "views": 7729434
         },
         {
           "id": "yt-dq4DuEBkdU0",
@@ -385,6 +376,15 @@
       "sort": "date-desc",
       "visible": true,
       "items": [
+        {
+          "id": "ig-DW_FIHHk17k",
+          "kind": "ig",
+          "ref": "p/DW_FIHHk17k",
+          "title": "Ethan Allen x Bianca King",
+          "details": "Director, DOP, Editor",
+          "date": "2026-04-11",
+          "visible": true
+        },
         {
           "id": "ig-DZ3-cgtuseU",
           "kind": "ig",
@@ -691,10 +691,5 @@
   "featured": {
     "count": 5,
     "by": "views"
-  },
-  "about": {
-    "label": "About",
-    "text": "A cinematographer and photographer producing high-quality visuals for brands, artists, and campaigns across music videos, commercials, lifestyle, and fashion.",
-    "visible": true
   }
 }
