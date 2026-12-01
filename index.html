@@ -65,9 +65,24 @@
   .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 90px; z-index: 1;
     background: linear-gradient(rgba(0,0,0,.55), transparent); }
   .hero .top { position: relative; z-index: 2; }
-  .hero-mark { position: absolute; z-index: 2; left: 0; right: 0; top: 57%; transform: translateY(-50%);
+  .hero-mark { position: absolute; z-index: 2; left: 0; right: 0; top: 40%; transform: translateY(-50%);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    color: var(--red); font-size: clamp(38px, 10.4vw, 150px); }
+    color: var(--red); font-size: clamp(30px, 5.4vw, 84px); }
+
+  /* featured: top works by YouTube views, across the bottom of the hero */
+  .featured { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; color: #fff;
+    padding: 70px var(--pad) clamp(16px, 3vh, 28px); background: linear-gradient(transparent, rgba(0,0,0,.82) 45%); }
+  .featured .label { display: block; margin-bottom: 10px; }
+  .feat-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 1600px; margin: 0 auto; }
+  .featured .thumb { aspect-ratio: 16 / 9; background: #222; }
+  .featured .meta .n, .featured .meta .r { color: rgba(255,255,255,.62); }
+  .featured .meta .t { font-size: 10px; }
+  @media (max-width: 760px) {
+    .feat-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto;
+      scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+    .feat-row::-webkit-scrollbar { display: none; }
+    .feat-row > * { scroll-snap-align: start; }
+  }
   .hero-mark .logo { height: 1.15em; margin-bottom: .22em; }
   .hero-mark h1 { font-size: 1em; font-weight: 800; text-transform: uppercase; letter-spacing: -.045em;
     line-height: .8; white-space: nowrap; padding-top: .04em; }
@@ -188,6 +203,10 @@
     <h1>Sean Amador</h1>
     <a class="handle" href="https://www.instagram.com/seanamador" target="_blank" rel="noopener">@seanamador</a>
   </div>
+  <div class="featured" id="featured" hidden>
+    <span class="label">Featured</span>
+    <div class="feat-row" id="feat-row"></div>
+  </div>
 </section>
 
 <div class="wrap">
@@ -282,8 +301,34 @@ function render(data) {
     `<button aria-pressed="true" data-f="all">All<sup>${ALL.length}</sup></button>` +
     secs.map(s => `<button aria-pressed="false" data-f="${esc(s.key)}">${esc(s.name)}<sup>${s.shown.length}</sup></button>`).join("") +
     `<span class="count">${ALL.length} works</span>`;
+  renderFeatured(data);
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
+
+const fmtViews = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M"
+  : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
+
+function renderFeatured(data) {
+  const n = data.featured?.count ?? 5;
+  const top = ALL.filter(it => it.kind === "yt" && it.views).sort((a, b) => b.views - a.views).slice(0, n);
+  const box = document.getElementById("featured");
+  box.hidden = !top.length;
+  document.getElementById("feat-row").innerHTML = top.map((it, i) => `
+    <a class="card" href="${esc(hrefOf(it))}" data-i="${it._i}" aria-label="Play ${esc(it.title)}">
+      <div class="thumb"><img alt="" src="https://i.ytimg.com/vi/${it.ref}/hqdefault.jpg"><span class="go">Play</span></div>
+      <div class="meta">
+        <span class="n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="t">${esc(it.title)}</span>
+        <span class="r">${fmtViews(it.views)} views</span>
+      </div>
+    </a>`).join("");
+}
+document.getElementById("featured").addEventListener("click", e => {
+  const a = e.target.closest("a.card"); if (!a) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+  e.preventDefault();
+  openPlayer(+a.dataset.i);
+});
 
 filters.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;

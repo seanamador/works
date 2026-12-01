@@ -46,6 +46,8 @@
   nav.secs button[aria-current="true"] { background: var(--fg); color: var(--bg); }
   nav.secs .cnt { opacity: .6; }
   nav.secs .off { text-decoration: line-through; opacity: .5; }
+  .featbox { margin-top: 18px; padding: 12px 10px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .featbox select { width: 100%; }
 
   main { padding: 20px 24px 80px; min-width: 0; }
   .sechead { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
@@ -154,11 +156,24 @@ function renderChips() {
   ].join("");
 }
 
+// Same rule as the site: top N YouTube items by views among shown items in shown sections
+function featuredIds() {
+  const n = data.featured?.count ?? 5;
+  return new Set(data.sections.filter(s => s.visible !== false).flatMap(s => s.items)
+    .filter(i => i.visible !== false && i.kind === "yt" && i.views)
+    .sort((a, b) => b.views - a.views).slice(0, n).map(i => i.id));
+}
+
 function renderNav() {
   $("#secs").innerHTML = data.sections.map(s => {
     const shown = s.items.filter(i => i.visible !== false).length;
     return `<button data-key="${esc(s.key)}" aria-current="${s.key === cur}"><span class="${s.visible === false ? "off" : ""}">${esc(s.name)}</span><span class="cnt">${shown}/${s.items.length}</span></button>`;
-  }).join("");
+  }).join("") + `
+    <div class="featbox">
+      <label class="f"><span class="up">Featured on hero</span>
+        <select id="featn">${[0, 3, 4, 5, 6].map(n => `<option value="${n}" ${(data.featured?.count ?? 5) === n ? "selected" : ""}>${n ? `Top ${n} by YouTube views` : "Off"}</option>`).join("")}</select></label>
+      <button class="btn" id="refviews" type="button">Refresh view counts</button>
+    </div>`;
 }
 
 function thumb(it) {
@@ -203,6 +218,7 @@ function renderMain() {
           <input type="text" data-f="title" value="${esc(it.title)}" placeholder="Title">
           <textarea data-f="details" rows="${isPhoto ? 2 : 1}" placeholder="${isPhoto ? "Details (camera, client, location…)" : "Roles / details"}">${esc(it.details)}</textarea>
           ${it.link ? `<span class="note" style="margin:0">Extra link: ${esc(it.link.label)}</span>` : ""}
+          ${it.views ? `<span class="note" style="margin:0">${it.views.toLocaleString()} views${featuredIds().has(it.id) ? " · <b style='color:var(--red)'>Featured</b>" : ""}</span>` : ""}
         </div>
         <div class="side">
           <label class="f"><span class="up">Date (hidden)</span><input type="date" data-f="date" value="${esc(it.date)}"></label>
@@ -235,7 +251,7 @@ function wireSection() {
       const r = await api("/api/resolve", { method: "POST", body: JSON.stringify({ url: $("#addurl").value }) });
       const dupe = data.sections.flatMap(x => x.items.map(i => [x, i])).find(([, i]) => i.id === r.id);
       if (dupe) throw new Error(`Already in “${dupe[0].name}”: ${dupe[1].title}`);
-      s.items.unshift({ id: r.id, kind: r.kind, ref: r.ref, title: r.title || "Untitled", details: "", date: r.date || today(), visible: true });
+      s.items.unshift({ id: r.id, kind: r.kind, ref: r.ref, title: r.title || "Untitled", details: "", date: r.date || today(), visible: true, ...(r.views ? { views: r.views } : {}) });
       setDirty(); render(); toast("Added — give it a title and roles, then Save");
     } catch (err) { toast(err.message, true); }
     finally { btn.disabled = false; btn.textContent = "Add"; }
@@ -285,6 +301,22 @@ $("#main").addEventListener("click", async e => {
       catch (err) { toast("Cloudinary delete failed: " + err.message, true); }
     }
   }
+});
+$("#secs").addEventListener("change", e => {
+  if (e.target.id !== "featn") return;
+  data.featured = { ...(data.featured || {}), count: +e.target.value, by: "views" };
+  setDirty(); renderMain();
+});
+$("#secs").addEventListener("click", async e => {
+  if (e.target.id !== "refviews") return;
+  const b = e.target; b.disabled = true; b.textContent = "Refreshing…";
+  try {
+    const items = data.sections.flatMap(s => s.items).filter(i => i.kind === "yt");
+    const v = await api("/api/views", { method: "POST", body: JSON.stringify({ ids: items.map(i => i.ref) }) });
+    let n = 0; items.forEach(i => { if (v[i.ref] != null && v[i.ref] !== i.views) { i.views = v[i.ref]; n++; } });
+    setDirty(); renderMain(); toast(`Updated ${n} view count${n === 1 ? "" : "s"} — Save, then Publish`);
+  } catch (err) { toast("Couldn't refresh: " + err.message, true); }
+  finally { b.disabled = false; b.textContent = "Refresh view counts"; }
 });
 $("#secs").addEventListener("click", e => {
   const b = e.target.closest("button[data-key]"); if (!b) return;

@@ -92,6 +92,22 @@ def fetch(url, timeout=8):
         return r.read().decode("utf-8", "replace")
 
 
+def yt_views(vid):
+    try:
+        h = fetch(f"https://www.youtube.com/watch?v={vid}", timeout=15)
+    except Exception:
+        return None
+    m = re.search(r'"videoDetails":\{.*?"viewCount":"(\d+)"', h) or re.search(r'itemprop="interactionCount" content="(\d+)"', h)
+    return int(m.group(1)) if m else None
+
+
+def views_for(ids):
+    from concurrent.futures import ThreadPoolExecutor
+    ids = [i for i in dict.fromkeys(ids) if re.fullmatch(r"[\w-]{6,20}", str(i))][:300]
+    with ThreadPoolExecutor(6) as ex:
+        return {i: v for i, v in zip(ids, ex.map(yt_views, ids)) if v is not None}
+
+
 def resolve_link(raw):
     raw = raw.strip()
     u = urllib.parse.urlparse(raw if "://" in raw else "https://" + raw)
@@ -120,7 +136,8 @@ def resolve_link(raw):
             date = m.group(1) if m else ""
         except Exception:
             pass
-        return {"kind": "yt", "ref": yt_id, "id": "yt-" + yt_id, "title": title, "date": date}
+        return {"kind": "yt", "ref": yt_id, "id": "yt-" + yt_id, "title": title, "date": date,
+                "views": yt_views(yt_id)}
     if host == "instagram.com":
         m = re.match(r"/(?:[\w.]+/)?(p|reel|reels|tv)/([\w-]+)", u.path)
         if m:
@@ -239,6 +256,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True})
             if path == "/api/resolve":
                 return self._json(resolve_link(body.get("url", "")))
+            if path == "/api/views":
+                return self._json(views_for(body.get("ids", [])))
             if path == "/api/sign":
                 c = cloudinary_config()
                 if not c["ok"]:
