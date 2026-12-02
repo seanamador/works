@@ -686,6 +686,87 @@
           "date": "2023-06-18",
           "visible": true,
           "views": 80
+        },
+        {
+          "id": "ig-CLPA3aKLvMJ",
+          "kind": "ig",
+          "ref": "p/CLPA3aKLvMJ",
+          "title": "Selected Work — 01",
+          "details": "Instagram post",
+          "date": "2021-02-13",
+          "visible": true
+        },
+        {
+          "id": "ig-CKtTqDEl1cP",
+          "kind": "ig",
+          "ref": "p/CKtTqDEl1cP",
+          "title": "Selected Work — 02",
+          "details": "Instagram post",
+          "date": "2021-01-31",
+          "visible": true
+        },
+        {
+          "id": "ig-CX2IUmsFQsz",
+          "kind": "ig",
+          "ref": "p/CX2IUmsFQsz",
+          "title": "Selected Work — 03",
+          "details": "Instagram post",
+          "date": "2021-12-24",
+          "visible": true
+        },
+        {
+          "id": "ig-CcP9b1jFQ-W",
+          "kind": "ig",
+          "ref": "p/CcP9b1jFQ-W",
+          "title": "Selected Work — 04",
+          "details": "Instagram post",
+          "date": "2022-04-12",
+          "visible": true
+        },
+        {
+          "id": "ig-DBuSLMjNrmC",
+          "kind": "ig",
+          "ref": "p/DBuSLMjNrmC",
+          "title": "Selected Work — 05",
+          "details": "Instagram post",
+          "date": "2024-10-29",
+          "visible": true
+        },
+        {
+          "id": "ig-DTKJ9UhEY04",
+          "kind": "ig",
+          "ref": "p/DTKJ9UhEY04",
+          "title": "Selected Work — 06",
+          "details": "Instagram post",
+          "date": "2026-01-06",
+          "visible": true
+        },
+        {
+          "id": "ig-DHCsVObz0Uf",
+          "kind": "ig",
+          "ref": "p/DHCsVObz0Uf",
+          "title": "Selected Work — 07",
+          "details": "Instagram post",
+          "date": "2025-03-11",
+          "visible": true
+        },
+        {
+          "id": "ig-DAS50EGR9_e",
+          "kind": "ig",
+          "ref": "p/DAS50EGR9_e",
+          "title": "Selected Work — 08",
+          "details": "Instagram post",
+          "date": "2024-09-24",
+          "visible": true
+        },
+        {
+          "id": "ig-CdIp0QZFXPq",
+          "kind": "ig",
+          "ref": "p/CdIp0QZFXPq",
+          "title": "Selected Work — 09",
+          "details": "Instagram post",
+          "date": "2022-05-04",
+          "visible": true
         }
       ]
     },
@@ -847,96 +928,6 @@
           "title": "Nicole Adeya",
           "details": "",
           "date": "2026-09-21",
-          "visible": true
-        }
-      ]
-    },
-    {
-      "key": "social",
-      "name": "Selected Social",
-      "layout": "post",
-      "sort": "date-desc",
-      "visible": true,
-      "items": [
-        {
-          "id": "ig-CLPA3aKLvMJ",
-          "kind": "ig",
-          "ref": "p/CLPA3aKLvMJ",
-          "title": "Selected Work — 01",
-          "details": "Instagram post",
-          "date": "2021-02-13",
-          "visible": true
-        },
-        {
-          "id": "ig-CKtTqDEl1cP",
-          "kind": "ig",
-          "ref": "p/CKtTqDEl1cP",
-          "title": "Selected Work — 02",
-          "details": "Instagram post",
-          "date": "2021-01-31",
-          "visible": true
-        },
-        {
-          "id": "ig-CX2IUmsFQsz",
-          "kind": "ig",
-          "ref": "p/CX2IUmsFQsz",
-          "title": "Selected Work — 03",
-          "details": "Instagram post",
-          "date": "2021-12-24",
-          "visible": true
-        },
-        {
-          "id": "ig-CcP9b1jFQ-W",
-          "kind": "ig",
-          "ref": "p/CcP9b1jFQ-W",
-          "title": "Selected Work — 04",
-          "details": "Instagram post",
-          "date": "2022-04-12",
-          "visible": true
-        },
-        {
-          "id": "ig-DBuSLMjNrmC",
-          "kind": "ig",
-          "ref": "p/DBuSLMjNrmC",
-          "title": "Selected Work — 05",
-          "details": "Instagram post",
-          "date": "2024-10-29",
-          "visible": true
-        },
-        {
-          "id": "ig-DTKJ9UhEY04",
-          "kind": "ig",
-          "ref": "p/DTKJ9UhEY04",
-          "title": "Selected Work — 06",
-          "details": "Instagram post",
-          "date": "2026-01-06",
-          "visible": true
-        },
-        {
-          "id": "ig-DHCsVObz0Uf",
-          "kind": "ig",
-          "ref": "p/DHCsVObz0Uf",
-          "title": "Selected Work — 07",
-          "details": "Instagram post",
-          "date": "2025-03-11",
-          "visible": true
-        },
-        {
-          "id": "ig-DAS50EGR9_e",
-          "kind": "ig",
-          "ref": "p/DAS50EGR9_e",
-          "title": "Selected Work — 08",
-          "details": "Instagram post",
-          "date": "2024-09-24",
-          "visible": true
-        },
-        {
-          "id": "ig-CdIp0QZFXPq",
-          "kind": "ig",
-          "ref": "p/CdIp0QZFXPq",
-          "title": "Selected Work — 09",
-          "details": "Instagram post",
-          "date": "2022-05-04",
           "visible": true
         }
       ]
