@@ -169,6 +169,7 @@ function featuredIds() {
 
 function renderNav() {
   $("#secs").innerHTML = `<button data-key="__about" aria-current="${cur === "__about"}"><span class="${data.about?.visible === false ? "off" : ""}">About</span><span class="cnt">text</span></button>
+    <button data-key="__settings" aria-current="${cur === "__settings"}"><span>Site settings</span><span class="cnt">${data.analytics?.goatcounter ? "stats on" : ""}</span></button>
     <div class="navsep up">Sections</div>` + data.sections.map(s => {
     const shown = s.items.filter(i => i.visible !== false).length;
     return `<button data-key="${esc(s.key)}" aria-current="${s.key === cur}"><span class="${s.visible === false ? "off" : ""}">${esc(s.name)}</span><span class="cnt">${shown}/${s.items.length}</span></button>`;
@@ -204,8 +205,34 @@ function renderAbout() {
   $("#abtext").oninput = e => { a.text = e.target.value; setDirty(); };
 }
 
+const GC_RE = /^[a-z0-9][a-z0-9-]{1,48}$/;
+function renderSettings() {
+  const a = data.analytics ||= { goatcounter: "" };
+  const code = a.goatcounter || "";
+  $("#main").innerHTML = `
+    <div class="sechead"><h1>Site settings</h1></div>
+    <div class="aboutform">
+      <label class="f"><span class="up">Visitor stats — GoatCounter site code</span>
+        <input type="text" id="gccode" value="${esc(code)}" placeholder="e.g. seanamador" autocomplete="off" spellcheck="false"></label>
+      <p class="note" id="gcmsg"></p>
+      <p class="note">1. Sign up free at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> and choose a site code.<br>
+      2. Paste the code here, then Save and Publish. Stats start from the next visit.<br>
+      3. Open your dashboard to see visitors, countries, referrers and devices. Videos and photos people open show under <b>Events</b> as “play/…”.</p>
+      <p class="note">No cookies are used, so no cookie banner is needed. Visits from this admin preview aren't counted. Clear the code to switch stats off.</p>
+    </div>`;
+  const msg = () => {
+    const c = (a.goatcounter || "").trim();
+    $("#gcmsg").innerHTML = !c ? "Stats are off."
+      : GC_RE.test(c) ? `Stats on → <a href="https://${esc(c)}.goatcounter.com" target="_blank" rel="noopener">${esc(c)}.goatcounter.com</a> (your dashboard)`
+      : `<span style="color:var(--red)">Use only lowercase letters, numbers and dashes.</span>`;
+  };
+  msg();
+  $("#gccode").oninput = e => { a.goatcounter = e.target.value.trim().toLowerCase(); msg(); renderNav(); setDirty(); };
+}
+
 function renderMain() {
   if (cur === "__about") return renderAbout();
+  if (cur === "__settings") return renderSettings();
   const s = sec();
   const list = ordered(s);
   const manual = s.sort === "manual";
@@ -426,7 +453,7 @@ window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); 
     return;
   }
   let saved = null; try { saved = localStorage.getItem("admin.sec"); } catch {}
-  cur = saved === "__about" || data.sections.some(s => s.key === saved) ? saved : data.sections[0].key;
+  cur = saved === "__about" || saved === "__settings" || data.sections.some(s => s.key === saved) ? saved : data.sections[0].key;
   render();
 })();
 </script>

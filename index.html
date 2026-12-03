@@ -309,6 +309,7 @@ function render(data) {
     `<span class="count">${ALL.length} works</span>`;
   renderFeatured(data);
   renderAbout(data.about);
+  startAnalytics(data.analytics);
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
@@ -358,6 +359,24 @@ filters.addEventListener("click", e => {
 const player = document.getElementById("player");
 const frame = player.querySelector(".frame");
 let current = -1;
+/* Visitor stats via GoatCounter (no cookies). Off until a site code is set in the admin. */
+function startAnalytics(a) {
+  const code = String(a?.goatcounter || "").trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{1,48}$/.test(code) || document.querySelector("script[data-goatcounter]")) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+  document.head.append(s);
+}
+// Count each video / photo opened, so the stats show which works get played most
+function track(it) {
+  const gc = window.goatcounter;
+  if (!gc || typeof gc.count !== "function") return;
+  const slug = it.kind === "photo" ? (it.public_id || it.id) : it.ref;
+  gc.count({ path: `play/${it.kind}/${slug}`, title: it.title, event: true });
+}
+
 function openPlayer(i) {
   const it = ALL[i]; if (!it) return;
   current = i;
@@ -372,6 +391,7 @@ function openPlayer(i) {
     : it.kind === "ig" ? `<iframe src="https://www.instagram.com/${it.ref}/embed/" title="${esc(it.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
     : `<img alt="${esc(it.title)}" src="${cld(it.src, "f_auto,q_auto,c_limit,w_2200,h_2200")}">`;
   if (!player.open) player.showModal();
+  track(it);
 }
 function closePlayer() { if (player.open) player.close(); frame.innerHTML = ""; }
 player.addEventListener("close", () => { if (!player.open) frame.innerHTML = ""; });

@@ -151,6 +151,9 @@ def resolve_link(raw):
 def validate(data):
     if not isinstance(data, dict) or not isinstance(data.get("sections"), list):
         raise ValueError("content must have a sections list")
+    gc = (data.get("analytics") or {}).get("goatcounter", "")
+    if gc and not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}", gc):
+        raise ValueError("GoatCounter code: use only lowercase letters, numbers and dashes")
     for s in data["sections"]:
         if not s.get("key") or not isinstance(s.get("items"), list):
             raise ValueError("every section needs a key and items")
