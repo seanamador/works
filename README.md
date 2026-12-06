@@ -23,8 +23,8 @@ It opens http://127.0.0.1:4321/admin/ in your browser. It runs only on your Mac 
 
 ## Cloudinary setup (once)
 
-1. Copy `.env.example` to `.env`.
-2. In Cloudinary, open **Settings → API Keys** and paste either the `CLOUDINARY_URL` value or the cloud name, API key and API secret into `.env`.
+1. Copy `.env.example` to `.env` and set `CLOUDINARY_CLOUD_NAME` (shown at the top of Cloudinary's **Settings → API Keys**).
+2. Run `zsh admin/set-cloudinary-keys.sh` and paste the API key and API secret when it asks. Or put them into `.env` by hand.
 3. Restart the admin.
 
 `.env` is git-ignored, so your keys never get committed or published. Uploads are signed by the local server, so the secret never reaches the browser.
