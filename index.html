@@ -152,6 +152,20 @@
   .player.ph .frame img { display: block; margin: 0 auto; max-width: 92vw; max-height: 80vh; width: auto; height: auto; }
   .player.ph .bar .ttl small { white-space: pre-line; text-transform: none; }
 
+  /* albums */
+  .thumb .al-tag { position: absolute; left: 8px; top: 8px; z-index: 1; background: var(--bg); color: var(--fg);
+    font-size: 9px; font-weight: 600; text-transform: uppercase; padding: 4px 6px; }
+  .player.al .frame { aspect-ratio: auto; background: transparent; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain; }
+  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 40vw), 1fr)); gap: 8px; }
+  .album-grid button { all: unset; cursor: pointer; display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
+  .album-grid button:focus-visible { outline: 2px solid #f4f4f4; outline-offset: 2px; }
+  .album-grid img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter .4s, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .player .frame .album-grid iframe { position: absolute; inset: auto; left: 0; top: -56px; width: 100%; height: calc(100% + 260px); border: 0; pointer-events: none; filter: grayscale(1); transition: filter .4s; background: #111; }
+  .album-grid button:hover img, .album-grid button:focus-visible img { filter: none; transform: scale(1.03); }
+  .album-grid button:hover iframe, .album-grid button:focus-visible iframe { filter: none; }
+  .album-grid .num { position: absolute; left: 6px; bottom: 6px; font-size: 9px; font-weight: 600; background: rgba(0,0,0,.7); color: #fff; padding: 2px 5px; }
+  .player .back[hidden], .player .ext[hidden] { display: none; }
+
   .hidden { display: none !important; }
 
   /* on-page player */
@@ -241,6 +255,7 @@
   <div class="bar">
     <div class="ttl"></div>
     <div class="acts">
+      <button class="back" type="button" hidden>← Album</button>
       <button class="prev" type="button">← Prev</button>
       <button class="next" type="button">Next →</button>
       <a class="ext" href="#" target="_blank" rel="noopener"></a>
@@ -255,10 +270,12 @@
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const cld = (url, t) => String(url).replace("/upload/", `/upload/${t}/`);
 const hrefOf = it => it.kind === "yt" ? `https://www.youtube.com/watch?v=${it.ref}`
-  : it.kind === "ig" ? `https://www.instagram.com/${it.ref}/` : it.src;
+  : it.kind === "ig" ? `https://www.instagram.com/${it.ref}/`
+  : it.kind === "album" ? `#${it.id}` : it.src;
+const albumItems = al => (al.items || []).filter(m => m.visible !== false);
 
 function ordered(sec) {
-  const v = (sec.items || []).filter(i => i.visible !== false);
+  const v = (sec.items || []).filter(i => i.visible !== false && (i.kind !== "album" || albumItems(i).length));
   const by = (a, b) => (a.date || "").localeCompare(b.date || "");
   if (sec.sort === "date-desc") v.sort((a, b) => by(b, a));
   else if (sec.sort === "date-asc") v.sort(by);
@@ -266,6 +283,7 @@ function ordered(sec) {
 }
 
 function mediaHTML(it) {
+  if (it.kind === "album") return mediaHTML(albumItems(it)[0]);
   if (it.kind === "yt") return `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${it.ref}/hqdefault.jpg">`;
   if (it.kind === "ig") return `<iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" scrolling="no" src="https://www.instagram.com/${it.ref}/embed/"></iframe>`;
   return `<img loading="lazy" alt="${esc(it.title)}" src="${cld(it.src, "f_auto,q_auto,c_fill,g_auto,w_720,h_900")}">`;
@@ -275,11 +293,12 @@ let ALL = [];
 function cardHTML(it, n, layout) {
   // in a tall-tile (post) grid, a YouTube video spans two tiles so it keeps its widescreen frame
   const wide = layout === "post" && it.kind === "yt";
-  const label = it.kind === "photo" ? "View" : "Play";
+  const label = it.kind === "album" ? "Open album" : it.kind === "photo" ? "View" : "Play";
+  const tag = it.kind === "album" ? `<span class="al-tag">Album · ${albumItems(it).length}</span>` : "";
   return `
     <article class="card-wrap${wide ? " wide" : ""}">
       <a class="card" href="${esc(hrefOf(it))}" data-i="${it._i}" aria-label="${label} ${esc(it.title)}">
-        <div class="thumb">${mediaHTML(it)}<span class="go">${label}</span></div>
+        <div class="thumb">${tag}${mediaHTML(it)}<span class="go">${label}</span></div>
         <div class="meta">
           <span class="n">${String(n).padStart(2, "0")}</span>
           <span class="t">${esc(it.title)}</span>
@@ -310,7 +329,9 @@ function render(data) {
   renderFeatured(data);
   renderAbout(data.about);
   startAnalytics(data.analytics);
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  const al = location.hash.startsWith("#al-") && ALL.find(i => i.id === location.hash.slice(1));
+  if (al) openPlayer(al._i); // shared album link
+  else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
 function renderAbout(a) {
@@ -373,32 +394,73 @@ function startAnalytics(a) {
 function track(it) {
   const gc = window.goatcounter;
   if (!gc || typeof gc.count !== "function") return;
-  const slug = it.kind === "photo" ? (it.public_id || it.id) : it.ref;
+  const slug = it.kind === "photo" ? (it.public_id || it.id) : it.kind === "album" ? it.id : it.ref;
   gc.count({ path: `play/${it.kind}/${slug}`, title: it.title, event: true });
 }
 
+let inAlbum = -1; // which photo of the open album is shown; -1 = the album grid
+const backBtn = player.querySelector(".back");
+
 function openPlayer(i) {
   const it = ALL[i]; if (!it) return;
-  current = i;
+  current = i; inAlbum = -1;
+  if (it.kind === "album") showAlbum(it);
+  else showItem(it, it.title, it.details);
+  if (!player.open) player.showModal();
+  track(it);
+}
+
+function showAlbum(al) {
+  const list = albumItems(al);
+  inAlbum = -1;
+  player.classList.remove("ig", "ph"); player.classList.add("al");
+  backBtn.hidden = true;
+  player.querySelector(".ext").hidden = true;
+  player.querySelector(".ttl").innerHTML = `${esc(al.title)}<small>${list.length} photo${list.length === 1 ? "" : "s"}${al.details ? " · " + esc(al.details) : ""}</small>`;
+  frame.innerHTML = `<div class="album-grid">${list.map((m, j) => `<button type="button" data-j="${j}" aria-label="View ${esc(m.title || al.title)} (${j + 1} of ${list.length})">${
+    m.kind === "ig" ? `<iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" scrolling="no" src="https://www.instagram.com/${m.ref}/embed/"></iframe>`
+    : `<img loading="lazy" alt="" src="${cld(m.src, "f_auto,q_auto,c_fill,g_auto,w_500,h_625")}">`}<span class="num">${String(j + 1).padStart(2, "0")}</span></button>`).join("")}</div>`;
+  frame.scrollTop = 0;
+  if (history.replaceState) history.replaceState(null, "", "#" + al.id);
+}
+
+function showAlbumItem(j) {
+  const al = ALL[current], list = albumItems(al);
+  inAlbum = (j + list.length) % list.length;
+  const m = list[inAlbum];
+  showItem(m, m.title && m.title !== al.title ? m.title : al.title,
+    `${al.title} · ${inAlbum + 1} / ${list.length}${m.details ? "\n" + m.details : ""}`);
+  backBtn.hidden = false;
+  track(m);
+}
+
+function showItem(it, title, details) {
+  player.classList.remove("al");
   player.classList.toggle("ig", it.kind === "ig");
   player.classList.toggle("ph", it.kind === "photo");
-  player.querySelector(".ttl").innerHTML = `${esc(it.title)}${it.details ? `<small>${esc(it.details)}</small>` : ""}`;
+  backBtn.hidden = true;
+  player.querySelector(".ttl").innerHTML = `${esc(title)}${details ? `<small>${esc(details)}</small>` : ""}`;
   const ext = player.querySelector(".ext");
+  ext.hidden = false;
   ext.href = hrefOf(it);
   ext.textContent = (it.kind === "yt" ? "YouTube" : it.kind === "ig" ? "Instagram" : "Full size") + " ↗";
   frame.innerHTML =
     it.kind === "yt" ? `<iframe src="https://www.youtube-nocookie.com/embed/${it.ref}?autoplay=1&rel=0&playsinline=1" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
     : it.kind === "ig" ? `<iframe src="https://www.instagram.com/${it.ref}/embed/" title="${esc(it.title)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
     : `<img alt="${esc(it.title)}" src="${cld(it.src, "f_auto,q_auto,c_limit,w_2200,h_2200")}">`;
-  if (!player.open) player.showModal();
-  track(it);
 }
 function closePlayer() { if (player.open) player.close(); frame.innerHTML = ""; }
-player.addEventListener("close", () => { if (!player.open) frame.innerHTML = ""; });
+function clearAlbumHash() { if (location.hash.startsWith("#al-") && history.replaceState) history.replaceState(null, "", location.pathname + location.search); }
+frame.addEventListener("click", e => { const b = e.target.closest(".album-grid button"); if (b) showAlbumItem(+b.dataset.j); });
+backBtn.addEventListener("click", () => showAlbum(ALL[current]));
+// Esc inside an album photo goes back to the album grid instead of closing
+player.addEventListener("cancel", e => { if (inAlbum >= 0) { e.preventDefault(); showAlbum(ALL[current]); } });
+player.addEventListener("close", () => { if (!player.open) { frame.innerHTML = ""; inAlbum = -1; clearAlbumHash(); } });
 player.addEventListener("click", e => { if (e.target === player) closePlayer(); });
 player.querySelector(".close").addEventListener("click", closePlayer);
-player.querySelector(".prev").addEventListener("click", () => openPlayer((current - 1 + ALL.length) % ALL.length));
-player.querySelector(".next").addEventListener("click", () => openPlayer((current + 1) % ALL.length));
+// inside an album, Prev / Next step through its photos; otherwise through all works
+player.querySelector(".prev").addEventListener("click", () => inAlbum >= 0 ? showAlbumItem(inAlbum - 1) : (clearAlbumHash(), openPlayer((current - 1 + ALL.length) % ALL.length)));
+player.querySelector(".next").addEventListener("click", () => inAlbum >= 0 ? showAlbumItem(inAlbum + 1) : (clearAlbumHash(), openPlayer((current + 1) % ALL.length)));
 document.addEventListener("keydown", e => {
   if (!player.open) return;
   if (e.key === "ArrowRight") player.querySelector(".next").click();

@@ -90,12 +90,61 @@
   .row .ops { display: grid; gap: 6px; }
   .row .ops .del { all: unset; cursor: pointer; color: var(--red); font-size: 11px; text-align: right; }
   .row .ops .del:hover { text-decoration: underline; }
+  .albumbox { grid-column: 1 / -1; display: grid; gap: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .members { display: flex; flex-wrap: wrap; gap: 10px; }
+  .mem { width: 104px; display: grid; gap: 4px; }
+  .mem .th { width: 104px; aspect-ratio: 4/5; }
+  .mem .cap { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .mem .mops { display: flex; justify-content: space-between; }
+  .mem .mops button { all: unset; cursor: pointer; padding: 0 3px; font-size: 11px; color: var(--muted); }
+  .mem .mops button:hover { color: var(--fg); } .mem .mops button:disabled { opacity: .25; cursor: default; }
+  .mem.cover .th { outline: 2px solid var(--fg); outline-offset: 1px; }
+  .albumadd { display: flex; gap: 8px; flex-wrap: wrap; }
+  .albumadd input { flex: 1; min-width: 200px; }
+  .row.album .th .k { background: var(--red); }
   .empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line); }
 
   #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--fg); color: var(--bg);
     padding: 10px 16px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; white-space: pre-wrap; z-index: 20; }
   #toast.show { opacity: 1; } #toast.err { background: var(--red); color: #fff; }
 
+
+  /* visitor stats */
+  .stats { --series: #FF5A21; padding-top: 18px; display: grid; gap: 22px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 4px; }
+  .tile b { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tile span:last-child { color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 14px; min-width: 0; }
+  .card h2 { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; }
+  .card h2 .muted { color: var(--muted); font-weight: 500; }
+  .chart { position: relative; }
+  .chart svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+  .chart .grid line { stroke: var(--line); stroke-width: 1; }
+  .chart text { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+  .chart .bar { fill: var(--series); }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .hit:hover + .bar, .chart .bar.on { fill-opacity: .75; }
+  .chart .cross { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 2 3; opacity: .35; pointer-events: none; }
+  .tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); padding: 6px 9px; white-space: nowrap;
+    transform: translate(-50%, calc(-100% - 8px)); opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
+  .tip.show { opacity: 1; }
+  .tip b { font-size: 15px; }
+  details.tbl { margin-top: 10px; } details.tbl summary { cursor: pointer; color: var(--muted); }
+  details.tbl table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  details.tbl td, details.tbl th { padding: 3px 14px 3px 0; text-align: left; border-bottom: 1px solid var(--line); font-weight: 500; }
+  details.tbl td:last-child, details.tbl th:last-child { text-align: right; }
+  .lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+  .lst { display: grid; gap: 7px; }
+  .lst li { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
+  .lst .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lst .ct { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .lst .tr { grid-column: 1 / -1; height: 4px; background: var(--soft); border-radius: 2px; overflow: hidden; }
+  .lst .tr i { display: block; height: 100%; background: var(--series); border-radius: 2px; }
+  .lst .none { color: var(--muted); }
+  .setup { max-width: 640px; display: grid; gap: 10px; }
+  .setup ol { padding-left: 18px; display: grid; gap: 6px; }
+  .setup code { background: var(--soft); padding: 1px 5px; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; }
     nav.secs { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -126,7 +175,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const cld = (url, t) => String(url).replace("/upload/", `/upload/${t}/`);
-const KIND = { yt: "YouTube", ig: "Instagram", photo: "Photo" };
+const KIND = { yt: "YouTube", ig: "Instagram", photo: "Photo", album: "Album" };
 
 let data = null, status = {}, cur = null, dirty = false;
 
@@ -170,6 +219,7 @@ function featuredIds() {
 function renderNav() {
   $("#secs").innerHTML = `<button data-key="__about" aria-current="${cur === "__about"}"><span class="${data.about?.visible === false ? "off" : ""}">About</span><span class="cnt">text</span></button>
     <button data-key="__settings" aria-current="${cur === "__settings"}"><span>Site settings</span><span class="cnt">${data.analytics?.goatcounter ? "stats on" : ""}</span></button>
+    <button data-key="__stats" aria-current="${cur === "__stats"}"><span>Visitor stats</span><span class="cnt">${statsCache.has(statsDays) ? fmtN(statsCache.get(statsDays).visitors ?? 0) : ""}</span></button>
     <div class="navsep up">Sections</div>` + data.sections.map(s => {
     const shown = s.items.filter(i => i.visible !== false).length;
     return `<button data-key="${esc(s.key)}" aria-current="${s.key === cur}"><span class="${s.visible === false ? "off" : ""}">${esc(s.name)}</span><span class="cnt">${shown}/${s.items.length}</span></button>`;
@@ -182,6 +232,11 @@ function renderNav() {
 }
 
 function thumb(it) {
+  if (it.kind === "album") {
+    const c = it.items?.[0];
+    if (!c) return `<div class="th"><span class="k up">Album · 0</span></div>`;
+    return thumb(c).replace(/<span class="k up">[^<]*<\/span>/, `<span class="k up">Album · ${it.items.length}</span>`);
+  }
   const src = it.kind === "yt" ? `https://i.ytimg.com/vi/${it.ref}/mqdefault.jpg`
     : it.kind === "photo" ? cld(it.src, "f_auto,q_auto,c_fill,g_auto,w_240,h_150") : "";
   const href = it.kind === "yt" ? `https://www.youtube.com/watch?v=${it.ref}` : it.kind === "ig" ? `https://www.instagram.com/${it.ref}/` : it.src;
@@ -230,16 +285,187 @@ function renderSettings() {
   $("#gccode").oninput = e => { a.goatcounter = e.target.value.trim().toLowerCase(); msg(); renderNav(); setDirty(); };
 }
 
+// ---------- visitor stats (read from GoatCounter by the local server) ----------
+const fmtN = n => Number(n || 0).toLocaleString("en-US");
+const statsCache = new Map();
+let statsDays = 30;
+try { statsDays = +localStorage.getItem("admin.statsDays") || 30; } catch {}
+const RANGES = [[7, "Last 7 days"], [30, "Last 30 days"], [90, "Last 90 days"], [365, "Last 12 months"]];
+const dayLabel = (d, o = { weekday: "short", day: "numeric", month: "short" }) =>
+  new Date(d + "T12:00:00").toLocaleDateString("en-GB", o);
+
+function playTitle(p) {
+  // play/<kind>/<slug> → the work's title from content.json
+  const m = /^play\/(yt|ig|photo|album)\/(.+)$/.exec(p.path || "");
+  if (m) {
+    const all = allItems();
+    const it = all.find(i => i.kind === m[1] && (m[1] === "photo" ? (i.public_id || i.id) === m[2] : m[1] === "album" ? i.id === m[2] : i.ref === m[2]));
+    if (it) return { name: it.title || p.title || p.path, kind: KIND[it.kind] };
+    return { name: p.title || m[2], kind: KIND[m[1]] };
+  }
+  return { name: p.title || p.path, kind: "" };
+}
+
+function listCard(title, rows, note) {
+  const max = Math.max(1, ...rows.map(r => r.count));
+  return `<section class="card"><h2><span>${esc(title)}</span>${note ? `<span class="muted">${esc(note)}</span>` : ""}</h2>
+    <ul class="lst">${rows.length ? rows.map(r => `<li title="${esc(r.full || r.name)}"><span class="nm">${esc(r.name)}${r.kind ? ` <span class="note" style="margin:0">· ${esc(r.kind)}</span>` : ""}</span>
+      <span class="ct">${fmtN(r.count)}</span><span class="tr"><i style="width:${(r.count / max * 100).toFixed(1)}%"></i></span></li>`).join("")
+      : `<li class="none">Nothing yet in this period.</li>`}</ul></section>`;
+}
+
+function dailyChart(daily, W) {
+  const H = 220, L = 34, R = 6, T = 10, B = 24;
+  const max = Math.max(...daily.map(d => d.n), 0);
+  const step = max <= 4 ? 1 : Math.pow(10, Math.floor(Math.log10(max / 4)));
+  const nice = [1, 2, 5, 10].map(m => m * step).find(v => Math.ceil(max / v) <= 4) || step * 10;
+  const top = Math.max(nice, Math.ceil(max / nice) * nice);
+  const y = v => T + (H - T - B) * (1 - v / top);
+  const n = daily.length, slot = (W - L - R) / n;
+  const gap = slot > 8 ? 2 : slot > 3 ? 1 : 0, bw = Math.max(slot - gap, 0.6), rx = Math.min(4, bw / 2);
+  const ticks = []; for (let v = 0; v <= top; v += nice) ticks.push(v);
+  const bars = daily.map((d, i) => {
+    const x = L + i * slot + gap / 2, h = (H - B) - y(d.n);
+    // rounded top, square base sitting on the baseline
+    const path = h <= 0 ? "" : h <= rx
+      ? `M${x},${H - B}v${-h}h${bw}v${h}z`
+      : `M${x},${H - B}v${-(h - rx)}q0,${-rx} ${rx},${-rx}h${bw - 2 * rx}q${rx},0 ${rx},${rx}v${h - rx}z`;
+    return `<rect class="hit" data-i="${i}" x="${L + i * slot}" y="${T}" width="${slot}" height="${H - T - B + 6}"></rect><path class="bar" data-i="${i}" d="${path}"></path>`;
+  }).join("");
+  const xl = [0, Math.floor((n - 1) / 2), n - 1].filter((v, i, a) => a.indexOf(v) === i);
+  return `<div class="chart" id="dchart">
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Visitors per day, ${esc(dayLabel(daily[0].day))} to ${esc(dayLabel(daily[n - 1].day))}">
+      <g class="grid">${ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"></line><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${fmtN(v)}</text>`).join("")}</g>
+      <line class="cross" id="dcross" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"></line>
+      <g>${bars}</g>
+      ${xl.map(i => `<text x="${L + (i + .5) * slot}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${esc(dayLabel(daily[i].day, { day: "numeric", month: "short" }))}</text>`).join("")}
+    </svg>
+    <div class="tip" id="dtip"></div>
+  </div>
+  <details class="tbl"><summary>Show as table</summary><table><thead><tr><th>Day</th><th>Visitors</th></tr></thead>
+    <tbody>${[...daily].reverse().map(d => `<tr><td>${esc(dayLabel(d.day, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</td><td>${fmtN(d.n)}</td></tr>`).join("")}</tbody></table></details>`;
+}
+
+function wireChart(daily) {
+  const box = $("#dchart"); if (!box) return;
+  const svg = box.querySelector("svg"), tip = $("#dtip"), cross = $("#dcross");
+  let on = null;
+  const show = i => {
+    const d = daily[i], hit = svg.querySelector(`.hit[data-i="${i}"]`), bar = svg.querySelector(`.bar[data-i="${i}"]`);
+    on?.classList.remove("on"); on = bar; bar?.classList.add("on");
+    const cx = +hit.getAttribute("x") + +hit.getAttribute("width") / 2;
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.style.display = "";
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const px = cx / vb.width * r.width, py = (bar?.getBBox().height ? bar.getBBox().y : vb.height - 24) / vb.height * r.height;
+    tip.innerHTML = `${esc(dayLabel(d.day))}<br><b>${fmtN(d.n)}</b> visitor${d.n === 1 ? "" : "s"}`;
+    tip.style.left = Math.min(Math.max(px, 60), r.width - 60) + "px"; tip.style.top = py + "px"; tip.classList.add("show");
+  };
+  svg.addEventListener("pointermove", e => { const h = e.target.closest(".hit"); if (h) show(+h.dataset.i); });
+  svg.addEventListener("pointerleave", () => { tip.classList.remove("show"); cross.style.display = "none"; on?.classList.remove("on"); });
+}
+
+async function renderStats(force) {
+  const code = data.analytics?.goatcounter || "";
+  const head = `<div class="sechead"><h1>Visitor stats</h1>
+      <label class="f"><span class="up">Period</span><select id="srange">${RANGES.map(([v, t]) => `<option value="${v}" ${v === statsDays ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <button class="btn" id="sreload" type="button">Refresh</button>
+      ${code ? `<a class="btn" href="https://${esc(code)}.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a>` : ""}
+    </div>`;
+  const wire = () => {
+    $("#srange").onchange = e => { statsDays = +e.target.value; try { localStorage.setItem("admin.statsDays", statsDays); } catch {} renderStats(); };
+    $("#sreload").onclick = () => renderStats(true);
+  };
+  const days = statsDays;
+  let st = !force && statsCache.get(days);
+  if (!st) {
+    $("#main").innerHTML = head + `<p class="note">Loading stats from GoatCounter…</p>`; wire();
+    try { st = await api(`/api/stats?days=${days}`); }
+    catch (err) {
+      if (cur !== "__stats" || days !== statsDays) return;
+      $("#main").innerHTML = head + `<p class="note warn" style="margin-top:18px">${esc(err.message)}</p>`; wire(); return;
+    }
+    if (!st.setup) statsCache.set(days, st);
+    if (cur !== "__stats" || days !== statsDays) return; // user moved on while loading
+  }
+  if (st.setup === "code") {
+    $("#main").innerHTML = head + `<div class="setup" style="padding-top:18px"><p>Visitor stats are off. Add your GoatCounter site code in <b>Site settings</b>, then Save and Publish.</p></div>`;
+    return wire();
+  }
+  if (st.setup === "key") {
+    $("#main").innerHTML = head + `<div class="setup" style="padding-top:18px">
+      <p>One step left: the admin needs a read-only key to show your stats here.</p>
+      <ol>
+        <li>Open <a href="https://${esc(st.code)}.goatcounter.com/user/api" target="_blank" rel="noopener">${esc(st.code)}.goatcounter.com → Settings → API</a>.</li>
+        <li>Create a new key. Tick only <b>Read statistics</b>.</li>
+        <li>In the <code>works</code> folder, open <code>.env</code> (copy <code>.env.example</code> if you don't have one) and add the line <code>GOATCOUNTER_API_KEY=</code> followed by the key.</li>
+        <li>Restart the admin (Ctrl+C, then <code>python3 admin/server.py</code>).</li>
+      </ol>
+      <p class="note">The key stays in <code>.env</code> on this Mac. It's never committed or sent to the website.</p></div>`;
+    return wire();
+  }
+  const busiest = st.daily.reduce((a, d) => d.n > a.n ? d : a, { n: -1 });
+  const today = st.daily[st.daily.length - 1];
+  const plays = st.plays_list.map(p => ({ ...playTitle(p), full: p.path, count: p.count }));
+  const pages = st.pages.map(p => ({ name: p.title ? `${p.title}` : p.path, full: p.path, count: p.count }));
+  $("#main").innerHTML = head + `<div class="stats">
+    <div class="tiles">
+      <div class="tile"><span class="up">Visitors</span><b>${fmtN(st.visitors)}</b><span>${esc(RANGES.find(r => r[0] === st.days)?.[1] || "")}</span></div>
+      <div class="tile"><span class="up">Today</span><b>${fmtN(today?.n)}</b><span>${esc(dayLabel(today.day))}</span></div>
+      <div class="tile"><span class="up">Works opened</span><b>${fmtN(st.plays)}</b><span>Videos and photos played</span></div>
+      <div class="tile"><span class="up">Busiest day</span><b>${fmtN(Math.max(busiest.n, 0))}</b><span>${busiest.n > 0 ? esc(dayLabel(busiest.day)) : "—"}</span></div>
+    </div>
+    <section class="card"><h2><span>Visitors per day</span><span class="muted">Each person counted once a day</span></h2>${dailyChart(st.daily, Math.max(300, Math.floor(($("#main").clientWidth || 900) - 48 - 30)))}</section>
+    <div class="lists">
+      ${listCard("Most opened works", plays.slice(0, 10), "plays")}
+      ${listCard("Where visitors came from", st.refs.map(r => ({ ...r, name: r.name === "(unknown)" ? "Direct / unknown" : r.name })))}
+      ${listCard("Countries", st.locations)}
+      ${listCard("Devices", st.sizes)}
+      ${listCard("Browsers", st.browsers)}
+      ${listCard("Systems", st.systems)}
+      ${pages.length > 1 ? listCard("Pages", pages) : ""}
+    </div>
+    <p class="note">From GoatCounter, updated ${esc(new Date(st.fetched).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))}. No cookies or personal data are collected, so visitors can't be identified. Visits to this admin aren't counted.</p>
+  </div>`;
+  wire(); wireChart(st.daily); renderNav();
+}
+
+function albumBox(a) {
+  const n = a.items.length;
+  return `<div class="albumbox">
+    <span class="up">In this album (${n}) — the first one is the cover</span>
+    <div class="members">${n ? a.items.map((m, j) => `
+      <div class="mem ${j === 0 ? "cover" : ""}">
+        ${thumb(m)}
+        <span class="cap" title="${esc(m.title)}">${esc(m.title || "Untitled")}</span>
+        <div class="mops">
+          <button data-act="mleft" data-m="${j}" ${j === 0 ? "disabled" : ""} aria-label="Move earlier">←</button>
+          <button data-act="mcover" data-m="${j}" ${j === 0 ? "disabled" : ""} title="Make cover">★</button>
+          <button data-act="mout" data-m="${j}" title="Take out of album">Take out</button>
+          <button data-act="mright" data-m="${j}" ${j === n - 1 ? "disabled" : ""} aria-label="Move later">→</button>
+        </div>
+      </div>`).join("") : `<span class="note" style="margin:0">Empty — add photos below, or use “Put in album…” on any photo in this section.</span>`}</div>
+    <div class="albumadd">
+      <input type="url" data-albumurl placeholder="Paste an Instagram post link to add it to this album">
+      <button class="btn" data-act="maddlink" type="button">Add link</button>
+      <button class="btn" data-act="mupload" type="button" ${status.cloudinary ? "" : "disabled title='Set up Cloudinary in .env first'"}>Upload photos…</button>
+    </div>
+  </div>`;
+}
+const allItems = () => data.sections.flatMap(x => x.items.flatMap(i => i.kind === "album" ? [i, ...i.items] : [i]));
+let uploadTarget = null; // album that the next file pick uploads into
+
 function renderMain() {
   if (cur === "__about") return renderAbout();
   if (cur === "__settings") return renderSettings();
+  if (cur === "__stats") return renderStats();
   const s = sec();
   const list = ordered(s);
   const manual = s.sort === "manual";
   const isPhoto = s.layout === "photo";
   // uploaded photos stay in photo sections, YouTube stays out of them, Instagram can go anywhere
   const targetsFor = it => data.sections.filter(t =>
-    it.kind === "ig" || (t.layout === "photo") === (it.kind === "photo"));
+    it.kind === "ig" || (t.layout === "photo") === (it.kind === "photo" || it.kind === "album"));
+  const albums = s.items.filter(i => i.kind === "album");
   const hint = isPhoto
     ? "Dates are never shown on the site — they only set the order."
     : "Dates are never shown on the site — they only set the order. Dates for links are filled in automatically; change them if needed.";
@@ -259,16 +485,16 @@ function renderMain() {
       ${status.cloudinary ? "" : `<p class="note warn">Cloudinary isn't set up yet. Copy <b>.env.example</b> to <b>.env</b>, add your keys, then restart the admin.</p>`}
       <div class="drop" id="drop" tabindex="0" role="button"><strong>Drop photos here or click to upload</strong><span class="note">JPG, PNG, WebP, HEIC · they go to Cloudinary${status.folder ? " → " + esc(status.folder) : ""}</span></div>
       <div class="uploads" id="uploads"></div>
-      <form class="add" id="addform"><input type="url" id="addurl" placeholder="…or paste an Instagram post link to add it as a photo" required><button class="btn primary">Add</button></form>`
+      <form class="add" id="addform"><input type="url" id="addurl" placeholder="…or paste an Instagram post link to add it as a photo" required><button class="btn primary">Add</button><button class="btn" type="button" id="newalbum">+ New album</button></form>`
     : `<form class="add" id="addform"><input type="url" id="addurl" placeholder="Paste a YouTube or Instagram link to add it here" required><button class="btn primary">Add</button></form>`}
     <p class="note">${hint}</p>
     <div class="rows">${list.length ? list.map((it, i) => `
-      <div class="row ${it.visible === false ? "off" : ""}" data-id="${esc(it.id)}">
+      <div class="row ${it.visible === false ? "off" : ""} ${it.kind === "album" ? "album" : ""}" data-id="${esc(it.id)}">
         <div class="pos">${manual ? `<button data-act="up" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>` : ""}<span>${String(i + 1).padStart(2, "0")}</span>${manual ? `<button data-act="down" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>` : ""}</div>
         ${thumb(it)}
         <div class="main">
           <input type="text" data-f="title" value="${esc(it.title)}" placeholder="Title">
-          <textarea data-f="details" rows="${isPhoto ? 2 : 1}" placeholder="${isPhoto ? "Details (camera, client, location…)" : "Roles / details"}">${esc(it.details)}</textarea>
+          <textarea data-f="details" rows="${isPhoto ? 2 : 1}" placeholder="${it.kind === "album" ? "Album details (client, location, year…)" : isPhoto ? "Details (camera, client, location…)" : "Roles / details"}">${esc(it.details)}</textarea>
           ${it.link ? `<span class="note" style="margin:0">Extra link: ${esc(it.link.label)}</span>` : ""}
           ${it.views ? `<span class="note" style="margin:0">${it.views.toLocaleString()} views${featuredIds().has(it.id) ? " · <b style='color:var(--red)'>Featured</b>" : ""}</span>` : ""}
         </div>
@@ -277,9 +503,11 @@ function renderMain() {
           <label class="toggle"><input type="checkbox" data-f="visible" ${it.visible !== false ? "checked" : ""}> <span class="up">Shown on site</span></label>
         </div>
         <div class="ops">
+          ${albums.length && it.kind !== "album" ? `<select data-act="toalbum" aria-label="Put in album"><option value="">Put in album…</option>${albums.map(a => `<option value="${esc(a.id)}">${esc(a.title || "Untitled album")}</option>`).join("")}</select>` : ""}
           ${targetsFor(it).length > 1 ? `<select data-act="move" aria-label="Move to section">${targetsFor(it).map(t => `<option value="${esc(t.key)}" ${t.key === s.key ? "selected" : ""}>${t.key === s.key ? "Move to…" : esc(t.name)}</option>`).join("")}</select>` : ""}
-          <button class="del" data-act="del">Remove</button>
+          <button class="del" data-act="del">${it.kind === "album" ? "Remove album" : "Remove"}</button>
         </div>
+        ${it.kind === "album" ? albumBox(it) : ""}
       </div>`).join("") : `<div class="empty">${isPhoto ? "No photos yet — upload some above." : "Nothing here yet."}</div>`}
     </div>`;
   wireSection();
@@ -302,20 +530,26 @@ function wireSection() {
     try {
       const r = await api("/api/resolve", { method: "POST", body: JSON.stringify({ url: $("#addurl").value }) });
       if (s.layout === "photo" && r.kind !== "ig") throw new Error("Only Instagram links can go in a photo section — upload the photo instead");
-      const dupe = data.sections.flatMap(x => x.items.map(i => [x, i])).find(([, i]) => i.id === r.id);
+      const dupe = data.sections.flatMap(x => x.items.flatMap(i => i.kind === "album" ? [[x, i], ...i.items.map(m => [x, m])] : [[x, i]])).find(([, i]) => i.id === r.id);
       if (dupe) throw new Error(`Already in “${dupe[0].name}”: ${dupe[1].title}`);
       s.items.unshift({ id: r.id, kind: r.kind, ref: r.ref, title: r.title || "Untitled", details: "", date: r.date || today(), visible: true, ...(r.views ? { views: r.views } : {}) });
       setDirty(); render(); toast("Added — give it a title and roles, then Save");
     } catch (err) { toast(err.message, true); }
     finally { btn.disabled = false; btn.textContent = "Add"; }
   };
+  const na = $("#newalbum");
+  if (na) na.onclick = () => {
+    s.items.unshift({ id: "al-" + Date.now().toString(36), kind: "album", title: "New album", details: "", date: today(), visible: true, items: [] });
+    setDirty(); render(); toast("Album added — name it, then put photos in it");
+    $(".row.album input[data-f=title]")?.select();
+  };
   const drop = $("#drop");
   if (drop) {
-    drop.onclick = () => $("#file").click();
-    drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#file").click(); } };
+    drop.onclick = () => { uploadTarget = null; $("#file").click(); };
+    drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); uploadTarget = null; $("#file").click(); } };
     drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
     drop.ondragleave = () => drop.classList.remove("over");
-    drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); upload([...e.dataTransfer.files]); };
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); uploadTarget = null; upload([...e.dataTransfer.files]); };
   }
 }
 
@@ -324,7 +558,7 @@ const itemById = id => sec().items.find(i => i.id === id);
 
 $("#main").addEventListener("input", e => {
   const row = e.target.closest(".row"); const f = e.target.dataset.f;
-  if (!row || !f || f === "visible" || f === "date") return;
+  if (!row || !f || f === "visible" || f === "date" || e.target.closest(".albumbox")) return;
   itemById(row.dataset.id)[f] = e.target.value; setDirty();
 });
 $("#main").addEventListener("change", async e => {
@@ -332,6 +566,11 @@ $("#main").addEventListener("change", async e => {
   const it = itemById(row.dataset.id); const s = sec(); const f = e.target.dataset.f;
   if (f === "visible") { it.visible = e.target.checked; row.classList.toggle("off", !it.visible); renderNav(); setDirty(); }
   if (f === "date") { it.date = e.target.value; setDirty(); if (s.sort !== "manual") renderMain(); }
+  if (e.target.dataset.act === "toalbum" && e.target.value) {
+    const al = s.items.find(x => x.id === e.target.value);
+    s.items = s.items.filter(x => x !== it); al.items.push(it);
+    setDirty(); renderMain(); toast(`Put in “${al.title}”`);
+  }
   if (e.target.dataset.act === "move" && e.target.value !== s.key) {
     const to = data.sections.find(x => x.key === e.target.value);
     s.items = s.items.filter(x => x !== it); to.items.unshift(it);
@@ -344,6 +583,34 @@ $("#main").addEventListener("click", async e => {
   if (b.dataset.act === "up" || b.dataset.act === "down") {
     const i = s.items.indexOf(it), j = i + (b.dataset.act === "up" ? -1 : 1);
     [s.items[i], s.items[j]] = [s.items[j], s.items[i]]; setDirty(); renderMain();
+  }
+  const mj = +b.dataset.m;
+  if (["mleft", "mright", "mcover"].includes(b.dataset.act)) {
+    const m = it.items.splice(mj, 1)[0];
+    it.items.splice(b.dataset.act === "mleft" ? mj - 1 : b.dataset.act === "mright" ? mj + 1 : 0, 0, m);
+    setDirty(); renderMain(); return;
+  }
+  if (b.dataset.act === "mout") {
+    const m = it.items.splice(mj, 1)[0]; s.items.unshift(m);
+    setDirty(); renderMain(); toast(`Took “${m.title}” out — it's a single item again`); return;
+  }
+  if (b.dataset.act === "maddlink") {
+    const inp = row.querySelector("[data-albumurl]"); if (!inp.value.trim()) return inp.focus();
+    b.disabled = true; b.textContent = "Adding…";
+    try {
+      const r = await api("/api/resolve", { method: "POST", body: JSON.stringify({ url: inp.value }) });
+      if (r.kind !== "ig") throw new Error("Albums take Instagram posts and uploaded photos — not videos");
+      const dupe = allItems().find(i => i.id === r.id);
+      if (dupe) throw new Error(`Already added: ${dupe.title} — use “Put in album…” on it instead`);
+      it.items.push({ id: r.id, kind: "ig", ref: r.ref, title: r.title || it.title || "Untitled", details: "", date: r.date || today(), visible: true });
+      setDirty(); renderMain(); toast("Added to album");
+    } catch (err) { toast(err.message, true); b.disabled = false; b.textContent = "Add link"; }
+    return;
+  }
+  if (b.dataset.act === "mupload") { uploadTarget = it.id; $("#file").click(); return; }
+  if (b.dataset.act === "del" && it.kind === "album") {
+    if (!confirm(`Remove the album “${it.title}”?\n\nIts ${it.items.length} photo${it.items.length === 1 ? "" : "s"} stay in this section as single items.`)) return;
+    s.items.splice(s.items.indexOf(it), 1, ...it.items); setDirty(); render(); toast("Album removed — its photos are single items again"); return;
   }
   if (b.dataset.act === "del") {
     if (!confirm(`Remove “${it.title}” from the site?`)) return;
@@ -376,6 +643,7 @@ $("#secs").addEventListener("click", e => {
   cur = b.dataset.key; try { localStorage.setItem("admin.sec", cur); } catch {}
   render();
 });
+let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (cur === "__stats" && statsCache.has(statsDays)) renderStats(); }, 200); });
 $("#file").onchange = e => { upload([...e.target.files]); e.target.value = ""; };
 
 function exifDate(meta, file) {
@@ -391,6 +659,7 @@ async function upload(files) {
   if (!files.length) return;
   if (!status.cloudinary) return toast("Set up Cloudinary in .env first, then restart the admin", true);
   const s = sec(); const box = $("#uploads");
+  const album = uploadTarget ? s.items.find(x => x.id === uploadTarget) : null; uploadTarget = null;
   for (const file of files) {
     const line = document.createElement("div");
     line.innerHTML = `<span>${esc(file.name)}</span><span class="up">0%</span>`; box.append(line);
@@ -408,7 +677,7 @@ async function upload(files) {
         x.onerror = () => bad(new Error("Network error"));
         x.send(fd);
       });
-      s.items.unshift({
+      (album ? album.items : s.items)[album ? "push" : "unshift"]({
         id: "ph-" + res.asset_id, kind: "photo", src: res.secure_url, public_id: res.public_id,
         w: res.width, h: res.height, title: niceTitle(file.name), details: "",
         date: exifDate(res.image_metadata || res.media_metadata, file), visible: true,
@@ -453,7 +722,7 @@ window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); 
     return;
   }
   let saved = null; try { saved = localStorage.getItem("admin.sec"); } catch {}
-  cur = saved === "__about" || saved === "__settings" || data.sections.some(s => s.key === saved) ? saved : data.sections[0].key;
+  cur = ["__about", "__settings", "__stats"].includes(saved) || data.sections.some(s => s.key === saved) ? saved : data.sections[0].key;
   render();
 })();
 </script>

@@ -20,7 +20,9 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -44,7 +46,7 @@ def load_env():
                 continue
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
-    env.update({k: v for k, v in os.environ.items() if k.startswith("CLOUDINARY_")})
+    env.update({k: v for k, v in os.environ.items() if k.startswith(("CLOUDINARY_", "GOATCOUNTER_"))})
     return env
 
 
@@ -108,6 +110,103 @@ def views_for(ids):
         return {i: v for i, v in zip(ids, ex.map(yt_views, ids)) if v is not None}
 
 
+# ---------- visitor stats (GoatCounter API, read-only key in .env) ----------
+GC_CACHE = {}
+GC_LOCK = threading.Lock()  # one batch at a time: GoatCounter allows ~4 requests/second
+
+
+class StatsError(Exception):
+    pass
+
+
+def gc_get(code, key, path, params):
+    url = f"https://{code}.goatcounter.com/api/v0/{path}?" + urllib.parse.urlencode(params)
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", "User-Agent": UA,
+                                                   "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:
+                try:
+                    wait = float(e.headers.get("X-Rate-Limit-Reset") or 1.5)
+                except ValueError:
+                    wait = 1.5
+                time.sleep(min(max(wait, 0.5), 5))
+                continue
+            if e.code in (401, 403):
+                raise StatsError("GoatCounter didn't accept the API key. Check GOATCOUNTER_API_KEY in .env "
+                                 "(the key needs the “Read statistics” permission), then restart the admin.")
+            if e.code == 404:
+                raise StatsError(f"GoatCounter has no site called “{code}”. Check the code in Site settings.")
+            raise StatsError(f"GoatCounter answered with error {e.code}.")
+        except urllib.error.URLError as e:
+            raise StatsError(f"Couldn't reach GoatCounter ({e.reason}). Are you online?")
+    raise StatsError("GoatCounter is rate-limiting; try again in a few seconds.")
+
+
+def visitor_stats(days):
+    try:
+        code = (json.load(open(CONTENT, encoding="utf-8")).get("analytics") or {}).get("goatcounter", "")
+    except (OSError, ValueError):
+        code = ""
+    key = load_env().get("GOATCOUNTER_API_KEY", "")
+    if not code or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}", code):
+        return {"setup": "code"}
+    if not key:
+        return {"setup": "key", "code": code}
+    days = days if days in (7, 30, 90, 365) else 30
+
+    with GC_LOCK:
+        hit = GC_CACHE.get((code, key, days))
+        if hit and time.time() - hit[0] < 60:
+            return hit[1]
+        now = datetime.datetime.now().astimezone()
+        start = (now - datetime.timedelta(days=days - 1)).replace(hour=0, minute=0, second=0, microsecond=0)
+        end = now.astimezone(datetime.UTC).replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
+        fmt = "%Y-%m-%dT%H:%M:%SZ"
+        p = {"start": start.astimezone(datetime.UTC).strftime(fmt), "end": end.strftime(fmt)}
+        calls = [("total", "stats/total", p),
+                 ("hits", "stats/hits", {**p, "limit": 100, "group": "day"}),
+                 ("refs", "stats/toprefs", {**p, "limit": 10}),
+                 ("locations", "stats/locations", {**p, "limit": 10}),
+                 ("browsers", "stats/browsers", {**p, "limit": 8}),
+                 ("systems", "stats/systems", {**p, "limit": 8}),
+                 ("sizes", "stats/sizes", {**p, "limit": 8})]
+        raw = {}
+        for i, (name, path, params) in enumerate(calls):
+            if i:
+                time.sleep(0.3)
+            raw[name] = gc_get(code, key, path, params)
+
+    # Daily visitors to pages (events = plays are counted separately)
+    day_list = [(start + datetime.timedelta(days=i)).date().isoformat() for i in range(days)]
+    daily = dict.fromkeys(day_list, 0)
+    pages, plays = [], []
+    for h in raw["hits"].get("hits") or []:
+        row = {"path": h.get("path", ""), "title": h.get("title", ""), "count": h.get("count", 0)}
+        (plays if h.get("event") else pages).append(row)
+        if not h.get("event"):
+            for s in h.get("stats") or []:
+                if s.get("day") in daily:
+                    daily[s["day"]] += s.get("daily", 0)
+    pick = lambda name: [{"name": s.get("name") or "(unknown)", "count": s.get("count", 0)}
+                         for s in raw[name].get("stats") or []]
+    tot = raw["total"]
+    out = {
+        "code": code, "days": days, "start": day_list[0], "end": day_list[-1],
+        "visitors": sum(r["count"] for r in pages), "plays": tot.get("total_events", 0),
+        "daily": [{"day": d, "n": daily[d]} for d in day_list],
+        "pages": pages, "plays_list": plays,
+        "refs": pick("refs"), "locations": pick("locations"),
+        "browsers": pick("browsers"), "systems": pick("systems"), "sizes": pick("sizes"),
+        "fetched": now.isoformat(timespec="seconds"),
+    }
+    GC_CACHE[(code, key, days)] = (time.time(), out)
+    return out
+
+
 def resolve_link(raw):
     raw = raw.strip()
     u = urllib.parse.urlparse(raw if "://" in raw else "https://" + raw)
@@ -160,11 +259,20 @@ def validate(data):
         if s.get("sort") not in ("date-desc", "date-asc", "manual"):
             raise ValueError(f"bad sort on {s['key']}")
         for it in s["items"]:
-            if it.get("kind") not in ("yt", "ig", "photo") or not it.get("id"):
+            if it.get("kind") not in ("yt", "ig", "photo", "album") or not it.get("id"):
                 raise ValueError("every item needs an id and a kind")
             d = it.get("date", "")
             if d and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
                 raise ValueError(f"bad date {d!r} on {it.get('title')!r}")
+            if it["kind"] == "album":
+                # an album holds photos and Instagram posts (no videos, no albums inside albums)
+                if s.get("layout") != "photo":
+                    raise ValueError(f"album {it.get('title')!r} can only be in a photo section")
+                if not isinstance(it.get("items"), list):
+                    raise ValueError(f"album {it.get('title')!r} needs an items list")
+                for m in it["items"]:
+                    if m.get("kind") not in ("photo", "ig") or not m.get("id"):
+                        raise ValueError(f"album {it.get('title')!r} can only hold photos and Instagram posts")
 
 
 def save_content(data):
@@ -242,6 +350,16 @@ class Handler(BaseHTTPRequestHandler):
             c = cloudinary_config()
             return self._json({"cloudinary": c["ok"], "cloud_name": c["cloud_name"], "folder": c["folder"],
                                **git_status()})
+        if path == "/api/stats":
+            if self.headers.get("X-Admin") != "1":
+                return self.send_error(403)
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            try:
+                return self._json(visitor_stats(int((q.get("days") or ["30"])[0])))
+            except ValueError:
+                return self._json({"error": "days must be a number"}, 400)
+            except StatsError as e:
+                return self._json({"error": str(e)}, 502)
         return self._static(path)
 
     def do_PUT(self):
@@ -316,6 +434,7 @@ def main():
     print(f"\n  Works admin → {url}")
     print(f"  Site preview → http://127.0.0.1:{PORT}/")
     print(f"  Cloudinary: {'connected (' + c['cloud_name'] + ')' if c['ok'] else 'not set — copy .env.example to .env'}")
+    print(f"  Visitor stats: {'API key found' if load_env().get('GOATCOUNTER_API_KEY') else 'no GOATCOUNTER_API_KEY in .env'}")
     print("  Ctrl+C to stop\n")
     if "--no-open" not in sys.argv:
         webbrowser.open(url)
