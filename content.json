@@ -788,6 +788,64 @@
       "visible": true,
       "items": [
         {
+          "id": "al-mxbg6gln",
+          "kind": "album",
+          "title": "EARL AGUSTIN",
+          "details": "",
+          "date": "2026-06-06",
+          "visible": true,
+          "items": [
+            {
+              "id": "ph-8fc91048a8d3e3ce4c814a70531e070f",
+              "kind": "photo",
+              "src": "https://res.cloudinary.com/pemyb3jj/image/upload/v1796538173/seanamador/photography/k4lekro8j9hlovg0fgsl.jpg",
+              "public_id": "seanamador/photography/k4lekro8j9hlovg0fgsl",
+              "w": 8010,
+              "h": 5343,
+              "title": "020A3046 2",
+              "details": "",
+              "date": "2026-06-02",
+              "visible": true
+            },
+            {
+              "id": "ph-d6cb5eff3e964330a481f1cc0a442203",
+              "kind": "photo",
+              "src": "https://res.cloudinary.com/pemyb3jj/image/upload/v1796538175/seanamador/photography/gjfomyhlf167idkn7zpp.jpg",
+              "public_id": "seanamador/photography/gjfomyhlf167idkn7zpp",
+              "w": 8010,
+              "h": 5343,
+              "title": "020A3048 2",
+              "details": "",
+              "date": "2026-06-02",
+              "visible": true
+            },
+            {
+              "id": "ph-4be916f03d2d38ff6215ace8a520375c",
+              "kind": "photo",
+              "src": "https://res.cloudinary.com/pemyb3jj/image/upload/v1796538180/seanamador/photography/ki7fcuq4dqnzpfee58ik.jpg",
+              "public_id": "seanamador/photography/ki7fcuq4dqnzpfee58ik",
+              "w": 8010,
+              "h": 5343,
+              "title": "020A3146 2",
+              "details": "",
+              "date": "2026-06-02",
+              "visible": true
+            },
+            {
+              "id": "ph-fd8a28f19f265d06837f222d050d2592",
+              "kind": "photo",
+              "src": "https://res.cloudinary.com/pemyb3jj/image/upload/v1796538183/seanamador/photography/s9skx6tycbpia8sj68mz.jpg",
+              "public_id": "seanamador/photography/s9skx6tycbpia8sj68mz",
+              "w": 8010,
+              "h": 5343,
+              "title": "020A3126 2",
+              "details": "",
+              "date": "2026-06-02",
+              "visible": true
+            }
+          ]
+        },
+        {
           "id": "ig-CXYWw29vy-_",
           "kind": "ig",
           "ref": "p/CXYWw29vy-_",
